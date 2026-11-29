@@ -4,7 +4,7 @@
     "titulo": "Planner Desec Pentest",
     "descricao": "Plano de estudos para a Formação Pentest Profissional da Desec Security: fases do plano oficial, aulas de cada módulo do curso, cronograma, preparação, glossário, grafo e cofre do Obsidian.",
     "autor": "Whoami-Levis",
-    "repositorio": "https://github.com/Whoami-Levis/planner-desec",
+    "repositorio": "https://github.com/Whoami-Levis/desec-planner",
     "url": "",
     "conferido_em": "2026-11-25",
     "tags": ["pentest", "desec", "estudos", "obsidian"],

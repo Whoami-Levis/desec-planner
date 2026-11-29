@@ -20,7 +20,7 @@ Não precisa de servidor, banco de dados, conta nem instalação. O painel é HT
 1. **Baixe o projeto.** No GitHub, clique em *Code* e depois em *Download ZIP*, e descompacte. Ou, com o Git:
 
    ```bash
-   git clone https://github.com/Whoami-Levis/planner-desec.git
+   git clone https://github.com/Whoami-Levis/desec-planner.git
    ```
 
 2. **Abra o painel.** Dê dois cliques em `index.html`. Ele abre no navegador direto do arquivo, sem servidor. Se preferir um endereço local:
@@ -161,7 +161,7 @@ Parte do conteúdo não está no JSON e é editada direto em `index.html`: tabel
 ## Estrutura do projeto
 
 ```
-planner-desec/
+desec-planner/
   index.html                painel (uma página só)
   css/style.css             estilos do painel
   js/app.js                 lógica do painel: plano, abas, progresso, calendário, backup
