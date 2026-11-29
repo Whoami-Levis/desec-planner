@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Planner Desec Pentest</title>
+<meta name="description" content="Plano de estudos da Formação Pentest Profissional da Desec Security: data prevista, cronograma, módulos do curso, preparação, glossário, grafo e cofre do Obsidian.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080B0F" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#E8EDF0" media="(prefers-color-scheme: light)">
+<script>
+  /* Antes da primeira pintura: tema e entrada. ?tema=claro|escuro vence hub.theme;
+     sem nenhum dos dois, segue o sistema. A entrada longa toca na primeira carga da
+     sessão; depois, a mesma coreografia mais curta (?intro=1 força a longa). */
+  (function () {
+    var d = document.documentElement, t = null, q = '', c = ' hs-js hs-intro';
+    try { q = new URLSearchParams(location.search).get('tema') || ''; } catch (e) {}
+    if (q === 'claro') t = 'light'; else if (q === 'escuro') t = 'dark';
+    if (!t) { try { var s = localStorage.getItem('hub.theme'); if (s === 'light' || s === 'dark') t = s; } catch (e) {} }
+    if (t) d.setAttribute('data-theme', t);
+    try { if (sessionStorage.getItem('hs.intro') && !/[?&]intro=1/.test(location.search)) c += ' hs-intro--short'; else sessionStorage.setItem('hs.intro', '1'); } catch (e) {}
+    d.className += c;
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Martian+Mono:wdth,wght@75..112.5,300..800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/seccoala.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="hs-skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="hs-bar">
+  <div class="hs-wrap hs-bar__in">
+    <a class="hs-brand" href="./" aria-label="Planner Desec, início">
+      <svg class="hs-brand__mark" viewBox="0 0 64 64" aria-hidden="true"><circle cx="13" cy="21" r="12" fill="#8FA3AE"/><circle cx="51" cy="21" r="12" fill="#8FA3AE"/><circle cx="14.5" cy="22.5" r="6" fill="#ED145B"/><circle cx="49.5" cy="22.5" r="6" fill="#ED145B"/><ellipse cx="32" cy="37" rx="21" ry="20" fill="#ACC1CC"/><circle cx="22.5" cy="34" r="2.8" fill="#141414"/><circle cx="41.5" cy="34" r="2.8" fill="#141414"/><path d="M25.5 36.5 Q32 34 38.5 36.5 V43 C38.5 48 35.5 51 32 53 C28.5 51 25.5 48 25.5 43 Z" fill="#141414"/><path d="M29.5 43.5 l2 2 l3.5 -4" fill="none" stroke="#ED145B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span class="hs-brand__name">Planner Desec</span>
+    </a>
+    <span class="hs-bar__mod">
+      <span class="hs-code hs-code--sm" data-hs-code="0001">#0001</span>
+      <span class="hs-bar__title">Planner Desec Pentest</span>
+    </span>
+    <span class="hs-bar__sp"></span>
+    <button type="button" class="hs-search" data-hs-palette aria-haspopup="dialog" aria-label="Buscar módulos e ações">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="hs-search__lbl">Buscar</span><kbd class="hs-kbd" data-hs-kbd>Ctrl K</kbd>
+    </button>
+    <button type="button" class="hs-icon-btn" data-hs-theme aria-label="Trocar o tema">
+      <svg class="hs-i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      <svg class="hs-i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+  <!-- Topo: título, data prevista, controles e semanas. Entrada coreografada uma vez por carga (só CSS). -->
+  <header class="hs-wrap p-head" id="topo">
+    <div class="p-head__id">
+      <span style="view-transition-name: hs-code-0001"><span class="hs-code hs-code--lg hs-code--on" data-hs-code="0001">#0001</span></span>
+      <span class="p-head__src hs-enter hs-enter--fade" style="--hs-delay:220ms; --hs-dur:500ms">Desec Security</span>
+    </div>
+    <div class="p-head__main">
+      <div class="p-head__text">
+        <h1 class="hs-h1 hs-page-title p-title hs-enter" style="--hs-delay:40ms; --hs-dy:28px; --hs-blur:4px; --hs-dur:820ms">Formação Pentest Profissional</h1>
+        <p class="hs-lede p-lede hs-enter" style="--hs-delay:190ms; --hs-dy:20px; --hs-blur:6px; --hs-dur:700ms">O plano oficial da Desec, aula por aula, com um ano de VPN. <strong>Mude os números e o plano inteiro se recalcula.</strong></p>
+        <dl class="p-spec hs-enter" style="--hs-delay:300ms; --hs-dy:16px; --hs-dur:640ms" aria-label="O curso em números">
+          <div><dt>módulos do curso</dt><dd data-fact="mods">45</dd></div>
+          <div><dt>aulas em vídeo</dt><dd data-fact="videos">518</dd></div>
+          <div data-needs="video"><dt>de vídeo</dt><dd data-fact="videoh">67 h 17</dd></div>
+          <div data-needs="weeks"><dt>semanas oficiais</dt><dd data-fact="weeks">12</dd></div>
+        </dl>
+      </div>
+      <div class="p-result hs-enter hs-enter--pop" style="--hs-delay:280ms; --hs-dur:760ms" aria-live="polite">
+        <p class="p-result__label">Término previsto</p>
+        <p class="p-result__date" id="rDate">–</p>
+        <p class="p-result__sub" id="rSub">–</p>
+        <div class="p-pace" id="rPace" role="img" hidden></div>
+      </div>
+    </div>
+    <span class="hs-thread hs-thread--fade p-head__thread hs-enter hs-enter--thread" style="--hs-delay:320ms; --hs-dur:1000ms" aria-hidden="true"></span>
+
+    <div class="p-tools">
+      <form class="hs-card p-controls hs-enter" style="--hs-delay:400ms; --hs-dy:16px; --hs-dur:640ms" id="controls" autocomplete="off" aria-label="Configuração do plano">
+        <label class="hs-field"><span class="hs-field__label">Início do curso</span>
+          <input class="hs-input" type="date" id="cStart" required></label>
+        <label class="hs-field"><span class="hs-field__label">Semanas de férias</span>
+          <input class="hs-input" type="number" id="cVacW" inputmode="numeric" step="1"></label>
+        <label class="hs-field"><span class="hs-field__label">Horas por semana nas férias</span>
+          <input class="hs-input" type="number" id="cVacH" inputmode="decimal" step="1"></label>
+        <label class="hs-field"><span class="hs-field__label">Horas por semana depois</span>
+          <input class="hs-input" type="number" id="cAfterH" inputmode="decimal" step="1"></label>
+        <fieldset class="p-scen">
+          <legend class="hs-field__label">Esforço total</legend>
+          <div class="p-seg" id="cScen"></div>
+        </fieldset>
+        <button type="button" class="hs-btn hs-btn--ghost p-reset" id="cReset">Voltar ao padrão</button>
+      </form>
+
+      <!-- Gráfico das semanas: barras (horas), curva do acumulado, trilho das fases,
+           meses e leitor. Um ponto de tabulação; setas andam de semana em semana. -->
+      <figure class="hs-card p-chart hs-enter hs-enter--fade" style="--hs-delay:460ms; --hs-dur:520ms" aria-labelledby="chartT">
+        <figcaption class="p-chart__top">
+          <span class="hs-h4" id="chartT">Horas por semana</span>
+          <span class="p-legend" id="chartKey" aria-hidden="true">
+            <span data-k="vac"><i class="p-sw p-sw--vac"></i>Férias</span>
+            <span data-k="norm"><i class="p-sw p-sw--norm"></i>Semana normal</span>
+            <span data-k="past"><i class="p-sw p-sw--past"></i>Concluída</span>
+            <span data-k="now"><i class="p-sw p-sw--now"></i>Atual</span>
+            <span><i class="p-sw p-sw--cum"></i>Acumulado</span>
+          </span>
+        </figcaption>
+        <div class="p-plot" id="plot" tabindex="0" role="group" aria-roledescription="gráfico" aria-label="Horas de estudo por semana">
+          <div class="p-lane" id="chartLane" aria-hidden="true"></div>
+          <div class="p-area" id="chartArea" aria-hidden="true">
+            <div class="p-guides" id="chartGuides"></div>
+            <div class="p-strip" id="strip"></div>
+            <svg class="p-cum" id="chartCum" preserveAspectRatio="none" focusable="false"></svg>
+            <div class="p-marks" id="chartMarks"></div>
+          </div>
+          <div class="p-rail" id="phaseAxis" aria-hidden="true"></div>
+          <div class="p-months" id="monthAxis" aria-hidden="true"></div>
+        </div>
+        <p class="p-read" id="chartRead" aria-live="polite"></p>
+      </figure>
+    </div>
+  </header>
+
+  <nav class="p-tabs" aria-label="Seções do planner">
+    <div class="hs-wrap p-tabs__wrap">
+      <div class="p-tabs__scroll" id="tabScroll">
+        <div class="p-tabs__in">
+          <div class="p-tabs__list" role="tablist" aria-label="Seções do planner">
+            <a href="#plano" role="tab" id="t-plano" aria-controls="p-plano" data-tab="plano">Plano</a>
+            <a href="#modulos" role="tab" id="t-modulos" aria-controls="p-modulos" data-tab="modulos">Módulos</a>
+            <a href="#cronograma" role="tab" id="t-cronograma" aria-controls="p-cronograma" data-tab="cronograma">Cronograma</a>
+            <a href="#preparacao" role="tab" id="t-preparacao" aria-controls="p-preparacao" data-tab="preparacao">Preparação</a>
+            <a href="#metodo" role="tab" id="t-metodo" aria-controls="p-metodo" data-tab="metodo">Método</a>
+            <a href="#glossario" role="tab" id="t-glossario" aria-controls="p-glossario" data-tab="glossario">Glossário</a>
+            <a href="#grafo" role="tab" id="t-grafo" aria-controls="p-grafo" data-tab="grafo">Grafo</a>
+            <a href="#referencias" role="tab" id="t-referencias" aria-controls="p-referencias" data-tab="referencias">Referências</a>
+            <a href="#obsidian" role="tab" id="t-obsidian" aria-controls="p-obsidian" data-tab="obsidian">Obsidian</a>
+          </div>
+          <!-- Cópia da lista no estado ativo, recortada por clip-path: o indicador desliza e a cor troca junto -->
+          <div class="p-tabs__copy" id="tabCopy" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <div class="hs-wrap p-panels">
+
+  <!-- PLANO -->
+  <section class="p-panel" data-panel="plano" id="p-plano" role="tabpanel" aria-labelledby="t-plano">
+    <div class="hs-bento p-plan" data-hs-glow>
+      <article class="hs-card hs-card--xl p-status hs-span-7" aria-labelledby="st-t">
+        <h2 class="hs-sr" id="st-t">Situação do plano</h2>
+        <div id="status"><p class="hs-muted">O status aparece quando o script do painel carrega.</p></div>
+      </article>
+
+      <article class="hs-card p-cal hs-span-5" id="calendario" aria-labelledby="cal-t">
+        <div class="p-cal__head">
+          <svg class="p-cal__ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          <h2 class="hs-h3" id="cal-t">Calendário e alertas</h2>
+        </div>
+        <p class="hs-muted p-cal__p">Leve os marcos para o seu calendário. Ele avisa quando uma fase deveria ter terminado e quando a VPN vai vencer.</p>
+        <label class="hs-field p-cal__vpn"><span class="hs-field__label">Início da VPN</span>
+          <input class="hs-input" type="date" id="cVpn">
+          <span class="hs-field__hint" id="vpnHint">A VPN da Desec dura 1 ano a partir da ativação.</span></label>
+        <h3 class="hs-h4 p-cal__lt">O que vai no arquivo</h3>
+        <ul class="p-cal__list" id="icsList"></ul>
+        <button type="button" class="hs-btn hs-btn--pink p-cal__btn" id="icsBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+          Exportar para o calendário (.ics)
+        </button>
+        <ol class="p-cal__how">
+          <li>Importe o arquivo num calendário separado, chamado Planner Desec.</li>
+          <li>Nesse calendário, defina a notificação padrão como e-mail. Alguns calendários ignoram os lembretes de arquivos importados.</li>
+          <li>Exporte de novo quando o plano mudar. Os marcos são atualizados, não duplicados. Uma fase concluída sai do arquivo, mas não some do calendário: apague-a lá.</li>
+        </ol>
+        <pre id="icsDebug" class="hs-pre p-cal__debug" hidden></pre>
+      </article>
+
+      <article class="hs-card hs-span-7" aria-labelledby="tempo-t">
+        <h2 class="hs-h3" id="tempo-t">Quanto tempo leva</h2>
+        <div class="hs-prose p-prose">
+          <p><span data-needs="weeks">O plano oficial da Desec tem <strong><span data-fact="weeks">12</span> semanas</strong>. </span><span data-needs="video">A planilha oficial soma <strong><span data-fact="video">67 h 17 min</span> de vídeo</strong> em <span data-fact="videos">518</span> aulas. É o piso: só o tempo de assistir.</span></p>
+          <p>As horas de estudo são estimativa deste planner, por módulo do curso, com aula, lab e anotação: <strong><span data-fact="real">301 h</span> no cenário realista</strong>, com faixa de <span data-fact="min">220 h</span> a <span data-fact="max">400 h</span>. Com a configuração atual, o cenário escolhido termina em cerca de <strong id="pMonths">–</strong>.</p>
+          <p class="hs-muted p-note" data-needs="weeks">Para caber nas <span data-fact="weeks">12</span> semanas do plano oficial, o cenário <span data-fact="scen">realista</span> (<span data-fact="scenh">301 h</span>) pediria cerca de <span data-fact="pace">25 h</span> por semana. A página oficial fala em certificado de 200 h.</p>
+        </div>
+      </article>
+
+      <article class="hs-card hs-span-7" aria-labelledby="cen-t">
+        <h2 class="hs-h3" id="cen-t">Cenários</h2>
+        <div class="hs-table-wrap p-tw" tabindex="0" role="region" aria-label="Cenários de esforço">
+          <table class="hs-table" id="scenTable">
+            <thead><tr><th scope="col">Cenário</th><th scope="col" class="hs-td-num">Horas</th><th scope="col" class="hs-td-num">Semanas</th><th scope="col">Término</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="hs-card hs-span-12" aria-labelledby="fases-t">
+        <h2 class="hs-h3" id="fases-t">Fases</h2>
+        <p class="hs-muted p-note">Uma fase por semana do plano oficial. As datas são as do seu plano.</p>
+        <ol class="p-phases" id="phaseList"></ol>
+      </article>
+
+      <article class="hs-card hs-span-12 p-conq" id="conquistas" data-hs-reveal="fade" aria-labelledby="cq-t">
+        <div class="p-conq__head">
+          <h2 class="hs-h3" id="cq-t">Conquistas do plano oficial</h2>
+          <p class="p-conq__sum" id="conqSum" aria-live="polite"></p>
+        </div>
+        <p class="hs-muted p-note">Cada conquista sai quando todos os módulos do curso dela estão concluídos. Os selos são deste planner, não as insígnias da Desec.</p>
+        <ol class="p-cstrip" id="conqStrip"></ol>
+      </article>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section class="p-panel" data-panel="modulos" id="p-modulos" role="tabpanel" aria-labelledby="t-modulos" hidden>
+    <div class="p-modhead">
+      <p class="p-text">Abra um módulo do curso para ver as aulas da planilha oficial e marque cada uma ao assistir. Marcar o módulo marca todas as aulas dele; a última aula marca o módulo. Tudo fica salvo neste navegador. As horas são estimativa de estudo no cenário escolhido; as durações são o vídeo real.</p>
+      <div class="hs-card hs-card--well p-overall">
+        <p class="p-overall__n" id="overallN">–</p>
+        <div class="p-meter" aria-hidden="true"><span id="overallBar"></span></div>
+        <p class="p-overall__t" id="overallTxt"></p>
+      </div>
+    </div>
+    <div class="p-filter" id="modFilter"></div>
+    <div id="modList" class="p-modlist"></div>
+  </section>
+
+  <!-- CRONOGRAMA -->
+  <section class="p-panel" data-panel="cronograma" id="p-cronograma" role="tabpanel" aria-labelledby="t-cronograma" hidden>
+    <p class="p-text">Semana a semana do seu calendário, os módulos do curso entram em ordem até encher as horas da semana. Um módulo que não cabe continua na semana seguinte, com borda tracejada. A coluna Vídeo soma o vídeo real das aulas da semana; módulo dividido divide o vídeo na proporção das horas.</p>
+    <div class="hs-table-wrap" tabindex="0" role="region" aria-label="Cronograma por semana">
+      <table class="hs-table p-weeks" id="weekTable">
+        <thead><tr><th scope="col">Semana</th><th scope="col">Datas</th><th scope="col" class="hs-td-num">Horas</th><th scope="col" class="hs-td-num">Vídeo</th><th scope="col">Módulos do curso</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- PREPARAÇÃO -->
+  <section class="p-panel" data-panel="preparacao" id="p-preparacao" role="tabpanel" aria-labelledby="t-preparacao" hidden>
+    <p class="p-text">A Desec diz que o curso não exige pré-requisitos e não publica requisitos de hardware. Esta é a preparação recomendada pelo planner, montada a partir dos módulos do curso e da documentação do Kali. Marque cada item quando estiver pronto.</p>
+    <div class="p-prep-sum" id="prepSum" aria-live="polite"></div>
+
+    <div class="hs-bento" data-hs-glow>
+      <article class="hs-card hs-span-6" aria-labelledby="r1-t">
+        <h2 class="hs-h3" id="r1-t">Conhecimentos prévios</h2>
+        <ul class="p-check" data-group="conh"></ul>
+      </article>
+
+      <article class="hs-card hs-span-6" aria-labelledby="r2-t">
+        <h2 class="hs-h3" id="r2-t">Computador (host)</h2>
+        <div class="hs-table-wrap p-tw" tabindex="0" role="region" aria-label="Requisitos do computador">
+          <table class="hs-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Mínimo</th><th scope="col">Recomendado</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Processador</th><td>64 bits, 4 núcleos, virtualização (VT-x/AMD-V) ligada na BIOS</td><td>6 núcleos ou mais</td></tr>
+              <tr><th scope="row">Memória RAM</th><td>8 GB (uma VM por vez)</td><td>16 GB (Kali e Windows juntos)</td></tr>
+              <tr><th scope="row">Disco</th><td>100 GB livres</td><td>150 GB livres em SSD</td></tr>
+              <tr><th scope="row">Internet</th><td>Estável para a VPN dos labs</td><td>Cabo ou Wi-Fi 5 GHz</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="p-check" data-group="host"></ul>
+      </article>
+
+      <article class="hs-card hs-span-6" aria-labelledby="r3-t">
+        <h2 class="hs-h3" id="r3-t">Sistema operacional</h2>
+        <p class="p-p">Host: Windows 10/11, Linux ou macOS com Intel. O Kali roda em todos.</p>
+        <p class="p-warn">Mac com Apple Silicon (M1 em diante): o Kali tem versão ARM, mas os módulos de Assembly, Buffer Overflow e Exploits para Windows 10 usam arquitetura x86. Rodar isso no Mac exige emulação lenta. Para esses módulos, prefira um PC x86.</p>
+      </article>
+
+      <article class="hs-card hs-span-6" aria-labelledby="r4-t">
+        <h2 class="hs-h3" id="r4-t">Máquinas virtuais</h2>
+        <ul class="p-check" data-group="vm"></ul>
+        <p class="hs-muted p-note">O Windows 10 saiu de suporte em outubro de 2025. Use-o só como laboratório isolado.</p>
+      </article>
+
+      <article class="hs-card hs-span-7" aria-labelledby="r5-t">
+        <h2 class="hs-h3" id="r5-t">Ferramentas e bibliotecas</h2>
+        <p class="hs-muted p-note">A maioria já vem no Kali. A lista completa, com o módulo do curso de cada uma, está nas abas Glossário e Grafo.</p>
+        <div class="p-code">
+          <pre class="hs-pre" id="kaliCmd" tabindex="0" aria-label="Comandos de instalação no Kali"><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y
+sudo apt install -y gcc-multilib nasm gdb mingw-w64 python3-pip python3-venv
+python3 -m venv ~/desec-venv &amp;&amp; source ~/desec-venv/bin/activate
+pip install requests beautifulsoup4 scapy impacket pwntools</code></pre>
+          <button type="button" class="hs-btn hs-btn--sm p-copy" data-copy="kaliCmd">
+            <span class="p-copy__ic" aria-hidden="true">
+              <svg class="p-copy__a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <svg class="p-copy__b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <span>Copiar comandos</span>
+          </button>
+        </div>
+      </article>
+
+      <article class="hs-card hs-span-5" aria-labelledby="r6-t">
+        <h2 class="hs-h3" id="r6-t">Espaço em disco</h2>
+        <div class="p-bars" id="diskBars"></div>
+        <p class="hs-muted p-note">Soma estimada. O Kali pede 20 GB no mínimo; 60 GB é o tamanho realista para uso diário com ferramentas extras.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- MÉTODO -->
+  <section class="p-panel" data-panel="metodo" id="p-metodo" role="tabpanel" aria-labelledby="t-metodo" hidden>
+    <div class="hs-bento" data-hs-glow>
+      <div class="hs-span-12 p-rotina" id="rotinaCols"></div>
+
+      <article class="hs-card hs-span-12" aria-labelledby="ses-t">
+        <h2 class="hs-h3" id="ses-t">Estrutura de cada sessão</h2>
+        <ol class="p-steps p-steps--row" id="sessaoList"></ol>
+      </article>
+
+      <article class="hs-card hs-span-12 p-est" aria-labelledby="est-t">
+        <h2 class="hs-h3" id="est-t">Horas de estudo e tempo de vídeo</h2>
+        <div class="p-est__in">
+          <p class="p-p">As horas de estudo são uma estimativa deste planner: para cada módulo do curso, o tempo de aula, lab, anotação e revisão no cenário realista, que soma <span data-fact="real">301 h</span>. <span data-needs="video">O tempo de vídeo é o dado real, somado aula a aula da planilha oficial: <span data-fact="video">67 h 17 min</span> em <span data-fact="videos">518</span> vídeos.</span></p>
+          <dl class="p-est__nums">
+            <div data-needs="video"><dt>Vídeo <span class="p-kind is-fact">fato</span></dt><dd data-fact="video">67 h 17 min</dd></div>
+            <div><dt>Estudo, realista <span class="p-kind">estimativa</span></dt><dd data-fact="real">301 h</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="hs-card hs-span-7" aria-labelledby="atr-t">
+        <h2 class="hs-h3" id="atr-t">Se atrasar</h2>
+        <p class="p-p">A cada 4 semanas, olhe o status na aba Plano. Se estiver mais de 10% abaixo do previsto, escolha uma destas saídas, nesta ordem:</p>
+        <ol class="p-steps">
+          <li><b>Mais horas.</b> Passar de <span id="tipFrom">10</span> h para <span id="tipTo">12</span> h por semana encurta o plano em cerca de <span id="tipGain">–</span>.</li>
+          <li><b>Adiar o que é opcional.</b> Bônus de WiFi, Área de serviços e Engenharia Social somam pouco tempo e não bloqueiam nada depois.</li>
+          <li><b>Mover o bloco de exploit dev.</b> <span id="exText">Assembly, Buffer Overflow, DEP/ASLR e exploits ficam nas fases 9 e 10.</span> Se o seu foco for pentest web e de infraestrutura, dá para fazer Web Hacking antes e voltar a eles depois.</li>
+          <li><b>Labs por amostragem.</b> Faça os labs de cada módulo do curso até acertar dois seguidos sem ajuda, e guarde o resto para revisão.</li>
+        </ol>
+      </article>
+
+      <article class="hs-card hs-span-5" aria-labelledby="adi-t">
+        <h2 class="hs-h3" id="adi-t">Se adiantar</h2>
+        <ol class="p-steps">
+          <li>Refaça os labs que mais travaram, sem anotações, uma ou duas semanas depois. É a forma mais barata de revisão espaçada.</li>
+          <li>Escreva um relatório de treino de um lab completo, no formato que você usaria para um cliente.</li>
+          <li>Ao terminar, o próximo passo da Desec é o Pentest Experience, que libera o exame DCPT (prova prática de 24 h).</li>
+        </ol>
+        <h3 class="hs-h4 p-mt">VPN dos labs</h3>
+        <p class="p-p">A oferta atual inclui 1 ano de VPN. O plano realista cabe nesse prazo. Se o seu plano passar de 12 meses, confirme com o suporte da Desec quando a contagem começa antes de ativar. O vencimento entra no arquivo de calendário da aba Plano.</p>
+      </article>
+
+      <article class="hs-card hs-span-12" aria-labelledby="ev-t">
+        <h2 class="hs-h3" id="ev-t">Técnicas de estudo e grau de evidência</h2>
+        <div class="hs-table-wrap p-tw" tabindex="0" role="region" aria-label="Técnicas de estudo">
+          <table class="hs-table p-ev">
+            <thead><tr><th scope="col">Técnica</th><th scope="col">Como aplicar aqui</th><th scope="col">Evidência</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Prática de testes (recuperação)</th><td>Perguntas no início de cada sessão, refazer labs sem olhar</td><td><span class="p-ev__b p-ev__b--hi">Alta</span> Dunlosky et al., 2013</td></tr>
+              <tr><th scope="row">Prática distribuída</th><td>4 sessões por semana, revisões espaçadas aos domingos</td><td><span class="p-ev__b p-ev__b--hi">Alta</span> Dunlosky et al., 2013</td></tr>
+              <tr><th scope="row">Intercalar assuntos</th><td>No domingo, revisar módulos do curso de fases diferentes na mesma sessão</td><td><span class="p-ev__b p-ev__b--mid">Moderada</span> Dunlosky et al., 2013</td></tr>
+              <tr><th scope="row">Autoexplicação</th><td>Escrever por que cada passo funcionou</td><td><span class="p-ev__b p-ev__b--mid">Moderada</span> Dunlosky et al., 2013</td></tr>
+              <tr><th scope="row">Reler, grifar, resumir</th><td>Evite como método principal; use as notas para se testar</td><td><span class="p-ev__b p-ev__b--lo">Baixa</span> Dunlosky et al., 2013</td></tr>
+              <tr><th scope="row">Blocos de 2h30, 25 h ou 10 h por semana</th><td>Escolhas práticas deste planner</td><td><span class="p-ev__b">Sem estudo direto</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- GLOSSÁRIO -->
+  <section class="p-panel" data-panel="glossario" id="p-glossario" role="tabpanel" aria-labelledby="t-glossario" hidden>
+    <div class="p-toolbar" role="search">
+      <label class="hs-field p-grow"><span class="hs-field__label">Buscar no glossário</span>
+        <input class="hs-input" id="glSearch" type="search" placeholder="Termo, ferramenta ou definição" autocomplete="off" enterkeyhint="search"></label>
+      <div class="p-seg p-seg--light" id="glKind" role="group" aria-label="Mostrar">
+        <button type="button" data-k="todos" aria-pressed="true">Tudo</button>
+        <button type="button" data-k="termo" aria-pressed="false">Termos</button>
+        <button type="button" data-k="ferramenta" aria-pressed="false">Ferramentas</button>
+      </div>
+    </div>
+    <p class="hs-meta p-count" id="glCount" aria-live="polite"></p>
+    <dl class="p-gloss" id="glList"></dl>
+  </section>
+
+  <!-- GRAFO -->
+  <section class="p-panel" data-panel="grafo" id="p-grafo" role="tabpanel" aria-labelledby="t-grafo" hidden>
+    <div class="p-toolbar">
+      <label class="hs-field p-grow"><span class="hs-field__label">Encontrar no grafo</span>
+        <input class="hs-input" id="gSearch" type="search" placeholder="Módulo do curso, termo ou ferramenta" list="gNames" autocomplete="off" enterkeyhint="search"></label>
+      <datalist id="gNames"></datalist>
+      <div class="p-gtypes" id="gTypes" role="group" aria-label="Tipos visíveis"></div>
+    </div>
+    <div class="p-glayout">
+      <div class="p-gstage">
+        <svg id="graph" role="application" aria-label="Grafo de fases, módulos do curso, termos e ferramentas. Setas movem, mais e menos aproximam, zero centraliza, Esc limpa a seleção." aria-describedby="gHint"></svg>
+        <div class="p-gzoom">
+          <button type="button" class="hs-icon-btn" id="gIn" aria-label="Aproximar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <button type="button" class="hs-icon-btn" id="gOut" aria-label="Afastar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+          <button type="button" class="hs-icon-btn" id="gFit" aria-label="Centralizar o grafo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        </div>
+        <p class="p-ghint" id="gHint"><span class="p-ghint__fine">Arraste o fundo para mover e um ponto para puxar. A roda do mouse aproxima; clique num ponto para ver as conexões. Teclado: setas, + e −, 0 centraliza, Esc limpa.</span><span class="p-ghint__touch">Arraste para mover, use dois dedos para aproximar e toque num ponto para ver as conexões.</span></p>
+        <output class="p-gk" id="gK" aria-label="Zoom"></output>
+      </div>
+      <aside class="hs-card p-gcard" id="gCard" aria-live="polite" aria-label="Detalhes do ponto selecionado"></aside>
+    </div>
+  </section>
+
+  <!-- REFERÊNCIAS -->
+  <section class="p-panel" data-panel="referencias" id="p-referencias" role="tabpanel" aria-labelledby="t-referencias" hidden>
+    <div class="p-reflayout">
+      <form class="hs-card p-refform" id="refForm" novalidate aria-labelledby="refFormTitle">
+        <h2 class="hs-h3" id="refFormTitle">Nova referência</h2>
+        <input type="hidden" id="rId">
+        <label class="hs-field"><span class="hs-field__label">Título</span><input class="hs-input" id="rTitle" required maxlength="200"></label>
+        <label class="hs-field"><span class="hs-field__label">Link</span><input class="hs-input" id="rUrl" type="url" inputmode="url" placeholder="https://" maxlength="500" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+        <label class="hs-field"><span class="hs-field__label">Módulo do curso</span><select class="hs-select" id="rModule"></select></label>
+        <label class="hs-field"><span class="hs-field__label">Tipo</span>
+          <select class="hs-select" id="rType">
+            <option>Artigo</option><option>Vídeo</option><option>Ferramenta</option><option>Writeup</option>
+            <option>Documentação</option><option>Artigo científico</option><option>Cheatsheet</option><option>Outro</option>
+          </select>
+        </label>
+        <label class="hs-field"><span class="hs-field__label">Tags</span><input class="hs-input" id="rTags" placeholder="nmap, smb, ad" maxlength="200" autocapitalize="none"></label>
+        <label class="hs-field"><span class="hs-field__label">Notas</span><textarea class="hs-textarea" id="rNotes" rows="3" maxlength="2000"></textarea></label>
+        <p class="p-formmsg" id="refMsg" role="status"></p>
+        <div class="p-actions">
+          <button type="submit" class="hs-btn hs-btn--pink" id="refSave">Salvar referência</button>
+          <button type="button" class="hs-btn hs-btn--ghost" id="refCancel" hidden>Cancelar edição</button>
+        </div>
+      </form>
+
+      <div class="p-refmain">
+        <div class="p-toolbar" role="search">
+          <label class="hs-field p-grow"><span class="hs-field__label">Buscar</span><input class="hs-input" id="refSearch" type="search" placeholder="Título, tag ou nota" autocomplete="off" enterkeyhint="search"></label>
+          <label class="hs-field p-reffilter"><span class="hs-field__label">Módulo do curso</span><select class="hs-select" id="refFilter"></select></label>
+        </div>
+        <p class="hs-meta p-count" id="refCount" aria-live="polite"></p>
+        <ul class="p-refs" id="refList"></ul>
+        <div class="p-actions p-refio">
+          <button type="button" class="hs-btn hs-btn--sm" id="exMd">Baixar Markdown (Obsidian)</button>
+          <button type="button" class="hs-btn hs-btn--sm" id="cpMd">Copiar Markdown</button>
+          <button type="button" class="hs-btn hs-btn--sm" id="exJson">Baixar backup JSON</button>
+          <label class="hs-btn hs-btn--sm p-file">Importar backup JSON<input type="file" id="imJson" accept="application/json,.json"></label>
+        </div>
+        <p class="hs-muted p-note">Referências, progresso, preparação e configuração ficam só neste navegador. O backup JSON guarda tudo isso; importe-o para restaurar em outro navegador.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- OBSIDIAN -->
+  <section class="p-panel" data-panel="obsidian" id="p-obsidian" role="tabpanel" aria-labelledby="t-obsidian" hidden>
+    <div class="hs-bento" data-hs-glow>
+      <article class="hs-card hs-span-6" aria-labelledby="ob1-t">
+        <h2 class="hs-h3" id="ob1-t">Dois modos de uso</h2>
+        <div class="hs-table-wrap p-tw" tabindex="0" role="region" aria-label="Modos de uso">
+          <table class="hs-table">
+            <thead><tr><th scope="col">Modo</th><th scope="col">Precisa de</th><th scope="col">Serve para</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Este painel</th><td>Navegador</td><td>Calcular datas, distribuir os módulos do curso, marcar progresso e explorar o grafo</td></tr>
+              <tr><th scope="row">Cofre do Obsidian</th><td>Obsidian instalado</td><td>Anotar cada módulo do curso, ligar notas, buscar e revisar no próprio computador</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="p-p">Os dois saem do mesmo arquivo, <code>data/planner.json</code>. O progresso marcado aqui fica no navegador; as marcações do cofre ficam nas notas. Eles não se sincronizam, nem as aulas marcadas.</p>
+      </article>
+
+      <article class="hs-card hs-span-6" aria-labelledby="ob2-t">
+        <div class="p-lockhead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+          <span>Privado, no seu computador</span>
+        </div>
+        <h2 class="hs-h3" id="ob2-t">Abrir o cofre</h2>
+        <ol class="p-steps">
+          <li><b>Instalar o Obsidian.</b> Baixe em <a class="p-a" href="https://obsidian.md/download" target="_blank" rel="noopener noreferrer">obsidian.md/download</a>.</li>
+          <li><b>Achar a pasta Cofre.</b> Ela fica na raiz deste projeto, ao lado do <code>index.html</code>.</li>
+          <li><b>Abrir como cofre.</b> No Obsidian, em <i>Abrir pasta como cofre</i>, escolha a pasta <code>Cofre</code>.</li>
+          <li><b>Começar pela nota Desec/Início.</b> Ela lista as fases, as conquistas, os módulos do curso, o glossário e as ferramentas.</li>
+        </ol>
+        <p class="hs-muted p-note">O cofre usa só recursos nativos do Obsidian: links, propriedades, busca e grafo. Nenhum plugin precisa ser instalado.</p>
+      </article>
+
+      <article class="hs-card hs-span-7" aria-labelledby="ob3-t">
+        <h2 class="hs-h3" id="ob3-t">O que tem no cofre</h2>
+        <div class="hs-table-wrap p-tw" tabindex="0" role="region" aria-label="Conteúdo do cofre">
+          <table class="hs-table">
+            <thead><tr><th scope="col">Pasta ou nota</th><th scope="col">Conteúdo</th></tr></thead>
+            <tbody id="vaultTable"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="hs-card hs-span-5" aria-labelledby="ob4-t">
+        <h2 class="hs-h3" id="ob4-t">Recriar o cofre</h2>
+        <p class="p-p">Depois de editar <code>data/planner.json</code>, rode o gerador na raiz do projeto. Ele atualiza o painel e a pasta <code>Cofre/Desec</code>. As notas de módulo do curso e o checklist de Requisitos não são sobrescritos, para preservar suas anotações.</p>
+        <div class="p-code">
+          <pre class="hs-pre" id="buildCmd" tabindex="0" aria-label="Comando do gerador"><code>python scripts/build.py</code></pre>
+          <button type="button" class="hs-btn hs-btn--sm p-copy" data-copy="buildCmd">
+            <span class="p-copy__ic" aria-hidden="true">
+              <svg class="p-copy__a" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
+              <svg class="p-copy__b" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+            </span>
+            <span>Copiar comando</span>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  </div>
+</main>
+
+<footer class="p-foot">
+  <div class="hs-wrap p-foot__in">
+    <span class="p-foot__brand"><span class="hs-code hs-code--sm" data-hs-code="0001">#0001</span> Planner Desec Pentest</span>
+    <p>Planner pessoal, sem vínculo com a Desec Security. Dados do curso conferidos na página oficial em <span id="checkedAt">–</span>.<span id="nppAt"> Semanas, laboratórios, conquistas e aulas conferidos no plano de estudos e na planilha oficiais em <span>–</span>.</span> Horas por módulo do curso são estimativas; durações de vídeo são da planilha.</p>
+    <a class="hs-link p-foot__top" href="#topo">Voltar ao topo</a>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="assets/ui.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

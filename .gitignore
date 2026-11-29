@@ -1,0 +1,17 @@
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.zip
+
+# Material do curso (pago): fica só no seu computador
+fontes/*.pdf
+fontes/*.ods
+fontes/*.xlsx
+
+# Estado local do Obsidian
+Cofre/.obsidian/workspace*.json
+Cofre/.obsidian/cache
+Cofre/.obsidian/plugins/
+Cofre/.obsidian/appearance.json
+Cofre/.trash/

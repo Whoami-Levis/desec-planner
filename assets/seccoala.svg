@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
+  <title id="t">SecCoala</title>
+  <!-- orelhas -->
+  <circle cx="13" cy="21" r="12" fill="#8FA3AE"/>
+  <circle cx="51" cy="21" r="12" fill="#8FA3AE"/>
+  <circle cx="14.5" cy="22.5" r="6" fill="#ED145B"/>
+  <circle cx="49.5" cy="22.5" r="6" fill="#ED145B"/>
+  <!-- cabeça -->
+  <ellipse cx="32" cy="37" rx="21" ry="20" fill="#ACC1CC"/>
+  <!-- olhos -->
+  <circle cx="22.5" cy="34" r="2.8" fill="#141414"/>
+  <circle cx="41.5" cy="34" r="2.8" fill="#141414"/>
+  <circle cx="23.4" cy="33.1" r=".9" fill="#FFFFFF"/>
+  <circle cx="42.4" cy="33.1" r=".9" fill="#FFFFFF"/>
+  <!-- nariz em forma de escudo -->
+  <path d="M25.5 36.5 Q32 34 38.5 36.5 V43 C38.5 48 35.5 51 32 53 C28.5 51 25.5 48 25.5 43 Z" fill="#141414"/>
+  <path d="M29.5 43.5 l2 2 l3.5 -4" fill="none" stroke="#ED145B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

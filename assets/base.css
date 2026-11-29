@@ -1,0 +1,728 @@
+/* =========================================================================
+   HubSec: sistema visual único (assets/base.css)
+   Carregado por TODAS as páginas: a inicial, o painel do #0001 e as páginas
+   em construção. Contrato completo para quem constrói páginas: BASE.md
+   (entregue junto, cópia em handoff).
+
+   Direção: "Console de operações". Escuro primeiro, grade fina de console,
+   barra de vidro. Os números e os códigos #NNNN são os protagonistas, em
+   Martian Mono. Os neutros vêm do pelo do SecCoala (#ACC1CC). O rosa
+   #ED145B é o sinal (ação principal, concluído, cursor). O ciano é o
+   "próximo".
+
+   Regras que este arquivo garante:
+   - Tudo que é componente da base tem o prefixo hs- (classes e tokens).
+   - Só transform, opacity, clip-path e filter pequeno animam.
+   - Nunca ease-in. Saída mais rápida que a entrada.
+   - Hover com movimento só dentro de (hover: hover) and (pointer: fine).
+   - Movimento reduzido: fica opacidade e cor; saem deslocamento, escala,
+     desfoque e atrasos.
+   - Nada fica escondido esperando script: o que some antes de entrar
+     depende de uma classe que o próprio assets/ui.js põe (hs-armed).
+   ========================================================================= */
+
+
+/* -------------------------------------------------------------------------
+   1. Tokens. Escuro é o padrão; claro vem do sistema ou de data-theme.
+   ------------------------------------------------------------------------- */
+:root {
+  color-scheme: dark;
+
+  /* marca (iguais nos dois temas) */
+  --hs-pink: #ED145B;          /* sinal: marcas concluídas, cursor, fio */
+  --hs-pink-fill: #D6114F;     /* fundo de botão com texto branco: 5,2:1 */
+  --hs-pink-fill-hover: #C40F49; /* hover escurece (6,0:1); clarear reprovaria AA */
+  --hs-cyan: #25DBEF;          /* estado "próximo" */
+  --hs-cloud: #ACC1CC;         /* pelo do SecCoala */
+  --hs-cloud-deep: #8FA3AE;
+  --hs-on-pink: #FFFFFF;
+
+  /* superfícies e texto, escuro */
+  --hs-bg: #080B0F;
+  --hs-grid: rgba(172, 193, 204, .065);   /* grade do fundo */
+  --hs-surface: #121923;                  /* cartão */
+  --hs-surface-2: #18212B;                /* poço dentro do cartão, hover */
+  --hs-surface-3: #0D1218;                /* campo, trilho */
+  --hs-glass: rgba(8, 11, 15, .72);       /* barra de vidro */
+  --hs-line: rgba(172, 193, 204, .16);
+  --hs-line-strong: rgba(172, 193, 204, .30);
+  --hs-line-input: #6E7880;               /* contorno de campo: 4,0:1 sobre o cartão */
+  --hs-ink: #E8EFF3;                      /* 15,2:1 sobre o cartão */
+  --hs-muted: #93A3AE;                    /* 6,8:1 sobre o cartão */
+  --hs-dim: rgba(232, 239, 243, .30);     /* zeros apagados do código (decorativo) */
+  --hs-faint: rgba(172, 193, 204, .34);   /* marcas pendentes da régua (decorativo) */
+  --hs-pink-ink: #FF5C8F;                 /* rosa para TEXTO: 6,0:1 */
+  --hs-cyan-ink: #5BE6F5;                 /* ciano para TEXTO: 11,8:1 */
+  --hs-cyan-mark: #25DBEF;                /* ciano para MARCAS (régua, ponto) */
+  --hs-focus: #25DBEF;
+  --hs-scrim: rgba(3, 5, 8, .62);
+  --hs-glow-a: rgba(237, 20, 91, .65);    /* luz da borda */
+  --hs-glow-b: rgba(37, 219, 239, .28);
+  --hs-haze: rgba(237, 20, 91, .09);      /* luz fraca por dentro do cartão */
+  --hs-caret-glow: 0 0 28px rgba(237, 20, 91, .55);
+  --hs-shadow-card: 0 1px 0 rgba(255, 255, 255, .025) inset;
+  --hs-shadow-pop: 0 24px 60px -20px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 255, 255, .03) inset;
+  --hs-noise: .06;
+
+  /* forma */
+  --hs-r-xl: 18px;   /* cartão de destaque */
+  --hs-r-lg: 12px;   /* cartão, paleta, aviso */
+  --hs-r-md: 8px;    /* botão, campo */
+  --hs-r-sm: 5px;    /* chip */
+  --hs-r-pill: 999px;
+
+  /* espaço (base 4) */
+  --hs-s1: 4px; --hs-s2: 8px; --hs-s3: 12px; --hs-s4: 16px;
+  --hs-s5: 24px; --hs-s6: 32px; --hs-s7: 48px; --hs-s8: 64px;
+  --hs-gutter: 16px;            /* 32px a partir de 720px */
+  --hs-gap: 12px;               /* vão do mosaico; 14px a partir de 720px */
+  --hs-max: 1280px;
+  --hs-bar-h: 60px;
+
+  /* tipo */
+  --hs-mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --hs-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --hs-fs-xs: 12px;     /* metadado mono */
+  --hs-fs-sm: 14px;     /* texto secundário */
+  --hs-fs-base: 16px;   /* texto */
+  --hs-fs-md: 18px;     /* lede pequeno, título de submódulo */
+  --hs-fs-lg: clamp(20px, 2vw, 26px);          /* título de cartão grande */
+  --hs-fs-xl: clamp(32px, 4vw, 48px);          /* título de seção */
+  --hs-fs-display: clamp(56px, 11.5vw, 144px); /* título da página inicial */
+
+  /* movimento */
+  --hs-ease-out: cubic-bezier(0.23, 1, 0.32, 1);      /* toque, ponteiro, revelações curtas */
+  --hs-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);     /* entradas longas (expo-out) */
+  --hs-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);  /* algo que já está na tela e se move */
+  --hs-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);   /* volta do aviso arrastado */
+  --hs-ease-draw: cubic-bezier(0.645, 0.045, 0.355, 1); /* desenho de traço (visto) */
+  --hs-t-press: 160ms;
+  --hs-t-hover: 150ms;
+  --hs-t-enter: 720ms;
+  --hs-t-toast-in: 400ms;
+  --hs-t-toast-out: 260ms;
+  --hs-t-theme: 560ms;
+  --hs-tempo: 1;        /* multiplicador da entrada; .55 na segunda carga da sessão */
+}
+
+/* claro: tons de nuvem com cartão branco, grade e contorno mais presentes */
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --hs-bg: #E8EDF0; --hs-grid: rgba(16, 28, 38, .055);
+    --hs-surface: #FFFFFF; --hs-surface-2: #F3F6F8; --hs-surface-3: #EDF1F4;
+    --hs-glass: rgba(232, 237, 240, .78);
+    --hs-line: rgba(16, 28, 38, .12); --hs-line-strong: rgba(16, 28, 38, .24); --hs-line-input: #7C858C;
+    --hs-ink: #0D1720; --hs-muted: #4B5A65; --hs-dim: rgba(13, 23, 32, .26); --hs-faint: rgba(13, 23, 32, .24);
+    --hs-pink-ink: #C70E4C; --hs-cyan-ink: #076876; --hs-cyan-mark: #0A8697; --hs-focus: #076876;
+    --hs-scrim: rgba(13, 23, 32, .34);
+    --hs-glow-a: rgba(237, 20, 91, .55); --hs-glow-b: rgba(7, 104, 118, .30); --hs-haze: rgba(237, 20, 91, .05);
+    --hs-caret-glow: none;
+    --hs-shadow-card: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 8px 24px -14px rgba(16, 28, 38, .16);
+    --hs-shadow-pop: 0 24px 50px -22px rgba(16, 28, 38, .32);
+    --hs-noise: .04;
+  }
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --hs-bg: #E8EDF0; --hs-grid: rgba(16, 28, 38, .055);
+  --hs-surface: #FFFFFF; --hs-surface-2: #F3F6F8; --hs-surface-3: #EDF1F4;
+  --hs-glass: rgba(232, 237, 240, .78);
+  --hs-line: rgba(16, 28, 38, .12); --hs-line-strong: rgba(16, 28, 38, .24); --hs-line-input: #7C858C;
+  --hs-ink: #0D1720; --hs-muted: #4B5A65; --hs-dim: rgba(13, 23, 32, .26); --hs-faint: rgba(13, 23, 32, .24);
+  --hs-pink-ink: #C70E4C; --hs-cyan-ink: #076876; --hs-cyan-mark: #0A8697; --hs-focus: #076876;
+  --hs-scrim: rgba(13, 23, 32, .34);
+  --hs-glow-a: rgba(237, 20, 91, .55); --hs-glow-b: rgba(7, 104, 118, .30); --hs-haze: rgba(237, 20, 91, .05);
+  --hs-caret-glow: none;
+  --hs-shadow-card: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 8px 24px -14px rgba(16, 28, 38, .16);
+  --hs-shadow-pop: 0 24px 50px -22px rgba(16, 28, 38, .32);
+  --hs-noise: .04;
+}
+@media (min-width: 720px) { :root { --hs-gutter: 32px; --hs-gap: 14px } }
+
+
+/* -------------------------------------------------------------------------
+   2. Reset e base. Seletores de elemento ficam em :where() (especificidade
+   zero), para qualquer classe de página vencer sem briga.
+   ------------------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box }
+html {
+  -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  background: var(--hs-bg);
+  scroll-padding-top: calc(var(--hs-bar-h) + env(safe-area-inset-top, 0px) + 16px);
+}
+body {
+  margin: 0; min-height: 100svh;
+  background: var(--hs-bg); color: var(--hs-ink);
+  font: 400 var(--hs-fs-base)/1.55 var(--hs-sans);
+  font-variation-settings: "wdth" 100;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;               /* rede de segurança; o layout em si não estoura */
+  overflow-wrap: anywhere;        /* texto longo sem espaço quebra em qualquer ponto */
+}
+/* textura de console: grade fina que esmaece para baixo, e ruído. Fixas, nunca animam.
+   Ficam no body::before e ::after: páginas não devem usar esses dois pseudo-elementos. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background-image: linear-gradient(var(--hs-grid) 1px, transparent 1px), linear-gradient(90deg, var(--hs-grid) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(120% 75% at 60% 0%, #000 25%, transparent 78%);
+  mask-image: radial-gradient(120% 75% at 60% 0%, #000 25%, transparent 78%);
+}
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: var(--hs-noise);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .67 0 0 0 0 .76 0 0 0 0 .8 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+:where(h1, h2, h3, h4, h5, p, figure, blockquote, dl, dd) { margin: 0 }
+:where(h1, h2, h3, h4) { font-weight: 650; line-height: 1.15; text-wrap: balance }
+:where(p, li, dd) { text-wrap: pretty }
+:where(a) { color: inherit }
+:where(img, svg, video, canvas) { display: block; max-width: 100% }
+:where(button, input, select, textarea) { font: inherit; color: inherit; letter-spacing: inherit }
+:where(button) { cursor: pointer; background: none; border: 0; padding: 0 }
+:where(button, a, [role="button"], summary, label) { touch-action: manipulation }
+:where(button, [role="button"], .hs-btn, .hs-chip, .hs-kbd) { -webkit-user-select: none; user-select: none }
+:where(input, textarea, select) { font-size: 16px }  /* 16px evita o zoom do iOS ao focar */
+:where(table) { border-collapse: collapse }
+:where(hr) { border: 0; height: 1px; background: var(--hs-line); margin: var(--hs-s5) 0 }
+[hidden] { display: none !important }
+/* sem JavaScript, os botões que dependem dele não aparecem (a classe hs-js vem do script do <head>) */
+html:not(.hs-js) [data-hs-palette], html:not(.hs-js) [data-hs-theme] { display: none !important }
+::selection { background: var(--hs-pink-fill); color: #fff }
+main:focus { outline: none }       /* alvo do link de pular: recebe foco sem anel em volta de tudo */
+
+/* números alinhados em coluna: contadores, horas, datas */
+.hs-num { font-variant-numeric: tabular-nums }
+.hs-mono { font-family: var(--hs-mono); font-variant-numeric: tabular-nums }
+/* só para leitor de tela */
+.hs-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: -1px }
+
+
+/* -------------------------------------------------------------------------
+   3. Tipografia. Mono só onde há código ou número; o resto em Instrument Sans.
+   ------------------------------------------------------------------------- */
+.hs-display {   /* título da página inicial (HubSec) */
+  font: 800 var(--hs-fs-display)/.9 var(--hs-mono); font-variation-settings: "wdth" 112.5;
+  letter-spacing: -.055em;
+}
+.hs-h1 {        /* título de página de módulo */
+  font: 700 clamp(34px, 5.4vw, 64px)/1.02 var(--hs-sans); font-variation-settings: "wdth" 100;
+  letter-spacing: -.035em; text-wrap: balance;
+}
+.hs-h2 {        /* título de seção */
+  font: 700 var(--hs-fs-xl)/1.02 var(--hs-sans); font-variation-settings: "wdth" 100; letter-spacing: -.03em;
+}
+.hs-h3 {        /* título de cartão */
+  font: 650 var(--hs-fs-lg)/1.18 var(--hs-sans); letter-spacing: -.015em;
+}
+.hs-h4 {        /* título pequeno de cartão ("A seguir", "Progresso") */
+  font: 600 15px/1.3 var(--hs-sans); letter-spacing: 0;
+}
+.hs-lede { font-size: clamp(18px, 1.9vw, 22px); line-height: 1.42; color: var(--hs-muted); max-width: 40ch; text-wrap: balance }
+.hs-lede strong, .hs-lede b { color: var(--hs-ink); font-weight: 600 }
+.hs-muted { color: var(--hs-muted) }
+.hs-meta { font: 500 var(--hs-fs-xs)/1.45 var(--hs-mono); color: var(--hs-muted); font-variant-numeric: tabular-nums }
+.hs-prose { max-width: 68ch }
+.hs-prose :where(p + p, p + ul, ul + p, p + ol, ol + p) { margin-top: .9em }
+.hs-prose :where(ul, ol) { padding-left: 1.2em; margin: 0 }
+.hs-prose :where(a) { color: var(--hs-pink-ink); text-underline-offset: 3px }
+
+
+/* -------------------------------------------------------------------------
+   4. Layout: moldura, seção, cabeçalho de seção e mosaico de 12 colunas.
+   ------------------------------------------------------------------------- */
+.hs-wrap {
+  width: 100%; max-width: var(--hs-max); margin-inline: auto;
+  padding-inline: max(var(--hs-gutter), env(safe-area-inset-left, 0px)) max(var(--hs-gutter), env(safe-area-inset-right, 0px));
+}
+.hs-section { padding-block: clamp(28px, 4vw, 48px) }
+.hs-sec-head { display: flex; align-items: flex-end; gap: var(--hs-s3) var(--hs-s5); flex-wrap: wrap; margin-bottom: var(--hs-s5) }
+.hs-sec-head__t { display: flex; align-items: baseline; gap: var(--hs-s4); flex: 1 1 100%; min-width: 0 }
+/* linha fina que completa a largura depois do título: ancora o ritmo das seções */
+.hs-sec-head__t::after { content: ""; flex: 1; height: 1px; background: var(--hs-line-strong); align-self: center; min-width: 24px }
+.hs-sec-head__p { color: var(--hs-muted); max-width: 60ch; flex: 1 1 320px; text-wrap: pretty }
+.hs-sec-head__side { display: flex; gap: var(--hs-s3); align-items: center; flex-wrap: wrap; margin-left: auto }
+
+.hs-bento { display: grid; gap: var(--hs-gap); grid-template-columns: repeat(12, minmax(0, 1fr)) }
+.hs-bento > * { grid-column: span 12; min-width: 0 }
+@media (min-width: 720px) {
+  .hs-span-3, .hs-span-4, .hs-span-5, .hs-span-6 { grid-column: span 6 }
+  .hs-span-7, .hs-span-8, .hs-span-12 { grid-column: span 12 }
+}
+@media (min-width: 1024px) {
+  .hs-span-3 { grid-column: span 3 } .hs-span-4 { grid-column: span 4 } .hs-span-5 { grid-column: span 5 }
+  .hs-span-6 { grid-column: span 6 } .hs-span-7 { grid-column: span 7 } .hs-span-8 { grid-column: span 8 }
+  .hs-row-2 { grid-row: span 2 }
+}
+
+
+/* -------------------------------------------------------------------------
+   5. Link de pular. Aparece na hora ao receber foco (foco por teclado não anima).
+   ------------------------------------------------------------------------- */
+.hs-skip {
+  position: fixed; left: 12px; top: calc(12px + env(safe-area-inset-top, 0px)); z-index: 100;
+  padding: 10px 14px; border-radius: var(--hs-r-md);
+  background: var(--hs-pink-fill); color: var(--hs-on-pink); font-weight: 600; text-decoration: none;
+  transform: translateY(-200%);
+}
+.hs-skip:focus { transform: none }
+
+
+/* -------------------------------------------------------------------------
+   6. Barra superior translúcida (uma linha em qualquer largura).
+   view-transition-name: a barra fica parada na navegação entre páginas.
+   ------------------------------------------------------------------------- */
+.hs-bar {
+  position: sticky; top: 0; z-index: 30;
+  background: var(--hs-glass);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid var(--hs-line);
+  padding-top: env(safe-area-inset-top, 0px);
+  view-transition-name: hs-bar;
+}
+.hs-bar__in { display: flex; align-items: center; gap: 10px; min-height: var(--hs-bar-h) }
+.hs-bar__sp { flex: 1 }
+.hs-brand {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; flex-shrink: 0;
+  text-decoration: none; font: 700 15px/1 var(--hs-mono); letter-spacing: -.01em; border-radius: var(--hs-r-md);
+}
+.hs-brand__mark { width: 30px; height: 30px; flex-shrink: 0 }
+.hs-brand__name { font-variation-settings: "wdth" 112.5 }
+.hs-nav { display: flex; gap: 2px; margin-left: 6px }
+.hs-nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--hs-r-md);
+  text-decoration: none; color: var(--hs-muted); font-size: var(--hs-fs-sm); font-weight: 500;
+}
+.hs-nav a[aria-current="true"], .hs-nav a[aria-current="page"] { color: var(--hs-ink) }
+/* página de módulo: voltar e o código do módulo atual */
+.hs-back {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; border-radius: var(--hs-r-md);
+  color: var(--hs-muted); text-decoration: none; font-size: var(--hs-fs-sm); font-weight: 500; flex-shrink: 0;
+}
+.hs-back svg { width: 16px; height: 16px }
+.hs-bar__mod { display: inline-flex; align-items: baseline; gap: 10px; min-width: 0; padding-left: 12px; border-left: 1px solid var(--hs-line) }
+.hs-bar__title { font-weight: 600; font-size: var(--hs-fs-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0 }
+.hs-search {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 8px 0 12px; min-width: 44px;
+  border-radius: var(--hs-r-md); border: 1px solid var(--hs-line); background: var(--hs-surface); color: var(--hs-muted); font-size: var(--hs-fs-sm);
+}
+.hs-search svg { width: 16px; height: 16px; flex-shrink: 0 }
+.hs-icon-btn {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: var(--hs-r-md); border: 1px solid var(--hs-line); background: var(--hs-surface); color: var(--hs-ink);
+}
+.hs-icon-btn svg { width: 18px; height: 18px }
+/* ícone do tema: lua no claro (vai para o escuro), sol no escuro */
+.hs-i-sun { display: none }
+:root[data-theme="dark"] .hs-i-sun { display: block }
+:root[data-theme="dark"] .hs-i-moon { display: none }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hs-i-sun { display: block }
+  :root:not([data-theme="light"]) .hs-i-moon { display: none }
+}
+@media (max-width: 719px) {
+  .hs-nav { display: none }                 /* as seções estão logo abaixo; a barra fica numa linha */
+  .hs-search__lbl, .hs-search .hs-kbd { display: none }
+  .hs-search { padding: 0; justify-content: center; width: 44px }
+  .hs-back__lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }  /* some da vista, fica para o leitor de tela */
+  .hs-bar__mod { padding-left: 8px }
+}
+@media (max-width: 419px) { .hs-brand__name { display: none } }
+
+
+/* -------------------------------------------------------------------------
+   7. Botões, atalho de teclado e link de ação.
+   Toque: scale(.97) em :active (160ms, ease-out) em tudo que se aperta.
+   ------------------------------------------------------------------------- */
+.hs-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; padding: 0 16px;
+  border-radius: var(--hs-r-md); border: 1px solid var(--hs-line-strong); background: var(--hs-surface); color: var(--hs-ink);
+  font-weight: 600; font-size: 15px; line-height: 1.2; text-decoration: none; text-align: center;
+}
+.hs-btn svg { width: 16px; height: 16px; flex-shrink: 0 }
+.hs-btn--pink { background: var(--hs-pink-fill); border-color: transparent; color: var(--hs-on-pink) }
+.hs-btn--ghost { background: transparent; border-color: transparent; color: var(--hs-muted) }
+.hs-btn--sm { min-height: 36px; padding: 0 12px; font-size: var(--hs-fs-sm) }
+.hs-btn[disabled], .hs-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed }
+.hs-kbd {
+  font: 500 11px/1 var(--hs-mono); padding: 4px 6px; border-radius: 4px; border: 1px solid var(--hs-line-strong);
+  color: var(--hs-muted); white-space: nowrap;
+}
+.hs-btn--pink .hs-kbd { color: #fff; border-color: rgba(255, 255, 255, .45) }
+@media (pointer: coarse) { .hs-kbd { display: none } }   /* sem teclado físico, o atalho não ajuda */
+.hs-link {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; border-radius: 4px;
+  color: var(--hs-pink-ink); font-weight: 600; text-decoration: none;
+}
+.hs-link svg { width: 16px; height: 16px; flex-shrink: 0 }
+
+/* resposta ao toque (vale para mouse, toque e teclado) */
+.hs-btn, .hs-icon-btn, .hs-search, .hs-link, .hs-brand, .hs-nav a, .hs-back, .hs-chip--btn, .hs-press {
+  transition: transform var(--hs-t-press) var(--hs-ease-out), background-color var(--hs-t-hover) ease, border-color var(--hs-t-hover) ease, color var(--hs-t-hover) ease;
+}
+.hs-btn:active, .hs-icon-btn:active, .hs-search:active, .hs-link:active, .hs-brand:active, .hs-nav a:active, .hs-back:active, .hs-chip--btn:active, .hs-press:active { transform: scale(.97) }
+.hs-btn[disabled]:active { transform: none }
+
+@media (hover: hover) and (pointer: fine) {
+  .hs-btn:hover { border-color: var(--hs-cloud-deep) }
+  .hs-btn--pink:hover { background: var(--hs-pink-fill-hover); border-color: transparent }
+  .hs-btn--ghost:hover { color: var(--hs-ink); background: var(--hs-surface-2) }
+  .hs-icon-btn:hover, .hs-search:hover { border-color: var(--hs-line-strong); color: var(--hs-ink) }
+  .hs-nav a:hover, .hs-back:hover { color: var(--hs-ink); background: var(--hs-surface-2) }
+  .hs-link svg { transition: transform 200ms var(--hs-ease-out) }
+  .hs-link:hover svg { transform: translateX(3px) }
+}
+
+
+/* -------------------------------------------------------------------------
+   8. Campos. Contorno com 3:1 ou mais; foco com anel e borda.
+   ------------------------------------------------------------------------- */
+.hs-field { display: grid; gap: 6px; min-width: 0 }
+.hs-field__label { font-size: var(--hs-fs-sm); font-weight: 600 }
+.hs-field__hint { font-size: 13px; color: var(--hs-muted) }
+.hs-input, .hs-select, .hs-textarea {
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--hs-r-md);
+  border: 1px solid var(--hs-line-input); background: var(--hs-surface-3); color: var(--hs-ink);
+  font-size: 16px; line-height: 1.3; transition: border-color var(--hs-t-hover) ease;
+}
+.hs-textarea { min-height: 96px; resize: vertical }
+.hs-select {
+  appearance: none; -webkit-appearance: none; padding-right: 36px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.hs-input::placeholder, .hs-textarea::placeholder { color: var(--hs-muted); opacity: 1 }
+.hs-input:focus-visible, .hs-select:focus-visible, .hs-textarea:focus-visible {
+  outline: 2px solid var(--hs-focus); outline-offset: 1px; border-color: var(--hs-focus);
+}
+.hs-input[aria-invalid="true"] { border-color: var(--hs-pink-ink) }
+/* caixa de marcar: o visto se desenha (transição curta; marcar é ação repetida, então é rápida) */
+.hs-check { display: inline-flex; align-items: flex-start; gap: 10px; cursor: pointer; min-height: 32px; padding-block: 4px }
+.hs-check input {
+  appearance: none; -webkit-appearance: none; flex-shrink: 0; margin: 2px 0 0;
+  width: 20px; height: 20px; border-radius: 5px; border: 1.5px solid var(--hs-line-input); background: var(--hs-surface-3);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform var(--hs-t-press) var(--hs-ease-out);
+}
+.hs-check input::after {
+  content: ""; width: 10px; height: 5px; border: solid #fff; border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg) scale(.6); opacity: 0;
+  transition: transform 160ms var(--hs-ease-out), opacity 120ms ease;
+}
+.hs-check input:checked { background: var(--hs-pink-fill); border-color: var(--hs-pink-fill) }
+.hs-check input:checked::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1) }
+.hs-check input:active { transform: scale(.92) }
+.hs-check input:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 2px }
+.hs-check input:checked + span { color: var(--hs-muted) }
+
+
+/* -------------------------------------------------------------------------
+   9. Chips de assunto e selos de status.
+   ------------------------------------------------------------------------- */
+.hs-chips { display: flex; flex-wrap: wrap; align-items: flex-start; align-content: flex-start; gap: 6px; list-style: none; margin: 0; padding: 0; min-width: 0 }
+.hs-chip {
+  display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-height: 26px; padding: 4px 9px;
+  border-radius: var(--hs-r-sm); border: 1px solid var(--hs-line); background: var(--hs-surface-2); color: var(--hs-muted);
+  font: 500 12px/1.3 var(--hs-mono); overflow-wrap: anywhere;
+}
+.hs-chip--btn { cursor: pointer; min-height: 36px }
+.hs-chip--btn[aria-pressed="true"] { color: var(--hs-ink); border-color: var(--hs-pink); background: color-mix(in srgb, var(--hs-pink) 12%, var(--hs-surface)) }
+@media (hover: hover) and (pointer: fine) { .hs-chip--btn:hover { color: var(--hs-ink); border-color: var(--hs-line-strong) } }
+
+.hs-status {
+  display: inline-flex; align-items: center; gap: 7px; flex-shrink: 0; white-space: nowrap;
+  padding: 5px 9px; border-radius: var(--hs-r-pill); border: 1px solid var(--hs-line-strong);
+  font: 500 11.5px/1 var(--hs-mono); color: var(--hs-muted);
+}
+.hs-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex-shrink: 0 }
+.hs-status--on { color: var(--hs-pink-ink); border-color: color-mix(in srgb, var(--hs-pink) 50%, transparent); background: color-mix(in srgb, var(--hs-pink) 10%, transparent) }
+.hs-status--wip { border-style: dashed }
+.hs-status--wip::before { background: none; border: 1.5px solid currentColor }
+.hs-status--off { opacity: .8 }
+.hs-status--off::before { border-radius: 1px; height: 2px }
+.hs-status--next { color: var(--hs-cyan-ink); border-color: color-mix(in srgb, var(--hs-cyan-mark) 50%, transparent) }
+
+
+/* -------------------------------------------------------------------------
+   10. Cartão. A luz que segue o ponteiro (rim e haze) é posta pelo ui.js em
+   todo .hs-card dentro de [data-hs-glow]. A mancha só se move por transform.
+   ------------------------------------------------------------------------- */
+.hs-card {
+  position: relative; isolation: isolate; min-width: 0;
+  border-radius: var(--hs-r-lg); border: 1px solid var(--hs-line); background: var(--hs-surface);
+  box-shadow: var(--hs-shadow-card);
+  padding: clamp(18px, 2vw, 26px);
+}
+.hs-card--xl { border-radius: var(--hs-r-xl) }
+.hs-card--well { background: var(--hs-surface-2); box-shadow: none }   /* cartão dentro de cartão */
+.hs-card--flat { box-shadow: none }
+:root[data-theme="light"] .hs-card--xl { border-color: var(--hs-line-strong) }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) .hs-card--xl { border-color: var(--hs-line-strong) } }
+/* cartão inteiro clicável: o link principal ganha .hs-card__link e cobre o cartão */
+.hs-card--link { transition: transform var(--hs-t-press) var(--hs-ease-out), border-color var(--hs-t-hover) ease }
+.hs-card--link:active { transform: scale(.985) }
+.hs-card__link { text-decoration: none }
+.hs-card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit }
+.hs-card--link :where(a, button):not(.hs-card__link) { position: relative; z-index: 2 }
+@media (hover: hover) and (pointer: fine) { .hs-card--link:hover { border-color: var(--hs-line-strong) } }
+
+.hs-rim, .hs-haze {
+  position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; overflow: hidden;
+  opacity: 0; transition: opacity 320ms ease;
+}
+.hs-rim {
+  padding: 1px; z-index: 3;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.hs-haze { z-index: -1 }
+.hs-spot {
+  position: absolute; left: 0; top: 0; width: 420px; height: 420px; margin: -210px 0 0 -210px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--hs-glow-a), var(--hs-glow-b) 45%, transparent 72%);
+}
+.hs-haze .hs-spot { background: radial-gradient(closest-side, var(--hs-haze), transparent 70%) }
+.hs-lit > .hs-rim, .hs-lit > .hs-haze { opacity: 1 }
+.hs-lit > .hs-rim > .hs-spot, .hs-lit > .hs-haze > .hs-spot { will-change: transform }  /* só enquanto aceso */
+
+
+/* -------------------------------------------------------------------------
+   11. Tabela simples. Envolva em .hs-table-wrap para rolar sozinha no celular.
+   ------------------------------------------------------------------------- */
+.hs-table-wrap { overflow-x: auto; max-width: 100%; border: 1px solid var(--hs-line); border-radius: var(--hs-r-lg); background: var(--hs-surface); overscroll-behavior-x: contain }
+.hs-table-wrap:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 2px }
+.hs-table { width: 100%; border-collapse: collapse; font-size: var(--hs-fs-sm) }
+.hs-table th, .hs-table td { padding: 10px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--hs-line) }
+.hs-table thead th { border-top: 0; font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted); background: var(--hs-surface-2); white-space: nowrap }
+.hs-table tbody th { font-weight: 600 }
+.hs-table .hs-td-num { text-align: right; font-family: var(--hs-mono); font-variant-numeric: tabular-nums; white-space: nowrap }
+.hs-table tr.is-next td, .hs-table tr.is-next th { box-shadow: inset 2px 0 0 var(--hs-cyan-mark) }
+.hs-table tr.is-done td { color: var(--hs-muted) }
+
+
+/* -------------------------------------------------------------------------
+   12. Código: inline e em bloco.
+   ------------------------------------------------------------------------- */
+:where(code, kbd, samp) { font-family: var(--hs-mono); font-size: .86em }
+:where(code):not(.hs-plain) {
+  padding: 2px 6px; border-radius: 4px; background: var(--hs-surface-2); border: 1px solid var(--hs-line);
+  overflow-wrap: anywhere;
+}
+.hs-pre {
+  margin: 0; padding: 16px 18px; border-radius: var(--hs-r-lg); border: 1px solid var(--hs-line);
+  background: var(--hs-surface-3); color: var(--hs-ink); overflow-x: auto; max-width: 100%;
+  font: 400 13.5px/1.75 var(--hs-mono); tab-size: 2; white-space: pre; overflow-wrap: normal;
+}
+.hs-pre code { padding: 0; border: 0; background: none; font-size: inherit }
+.hs-pre:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 2px }
+
+
+/* -------------------------------------------------------------------------
+   13. Código como figura tipográfica: #0004.1
+   Zeros à esquerda apagados, o dígito que importa em tinta. O código inteiro
+   vai para o leitor de tela em .hs-sr. Marcação gerada por HubSec.codeFig().
+   ------------------------------------------------------------------------- */
+.hs-code {
+  display: inline-flex; align-items: baseline; font: 700 1em/1 var(--hs-mono); font-variation-settings: "wdth" 112.5;
+  letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; max-width: 100%;
+}
+.hs-code__fig { display: inline-flex; align-items: baseline }
+.hs-code__hash { color: var(--hs-muted); font-weight: 500; margin-right: .04em }
+.hs-code__zero { color: var(--hs-dim) }
+.hs-code__sig { color: var(--hs-ink) }
+.hs-code__sub { color: var(--hs-ink) }
+.hs-code--on .hs-code__sig { color: var(--hs-pink-ink) }
+.hs-code--child .hs-code__sig { color: var(--hs-muted) }     /* submódulo: o pai fica em segundo plano */
+.hs-code--child .hs-code__sub { color: var(--hs-cyan-ink) }  /* e o número do filho em destaque */
+.hs-code--sm { font-size: 14px; letter-spacing: -.02em }
+.hs-code--md { font-size: clamp(22px, 2.4vw, 30px) }
+.hs-code--lg { font-size: clamp(40px, 5.4vw, 76px) }
+.hs-code--xl { font-size: clamp(56px, 9vw, 120px) }
+
+
+/* -------------------------------------------------------------------------
+   14. Fio rosa: a linha da marca. Se desenha da esquerda (scaleX) na entrada.
+   ------------------------------------------------------------------------- */
+.hs-thread { display: block; height: 2px; background: var(--hs-pink); border-radius: 2px; transform-origin: 0 50% }
+.hs-thread--fade { background: linear-gradient(90deg, var(--hs-pink) 0 55%, color-mix(in srgb, var(--hs-pink) 0%, transparent)) }
+
+
+/* -------------------------------------------------------------------------
+   15. Aviso (toast), montado pelo ui.js. Princípios do Sonner: entra devagar
+   (400ms ease), sai rápido (260ms), por baixo, um de cada vez, pausa com o
+   ponteiro em cima e com a aba escondida, arrasta para baixo para dispensar.
+   Transição, não keyframe: um aviso novo retoma de onde o atual está.
+   ------------------------------------------------------------------------- */
+.hs-toaster {
+  /* fica na camada de topo (popover) para aparecer acima da paleta e de diálogos */
+  position: fixed; inset: auto 0 calc(20px + env(safe-area-inset-bottom, 0px)) 0; margin: 0; padding: 0 16px;
+  width: auto; height: auto; max-width: none; max-height: none; border: 0; background: transparent; overflow: visible;
+  display: grid; justify-items: center; pointer-events: none; z-index: 60; color: var(--hs-ink);
+}
+.hs-toaster:not(:popover-open):not(.hs-toaster--static) { display: none }
+.hs-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(460px, 100%);
+  padding: 10px 8px 10px 16px; border-radius: var(--hs-r-lg); border: 1px solid var(--hs-line-strong);
+  background: var(--hs-surface); box-shadow: var(--hs-shadow-pop); font-size: var(--hs-fs-sm); line-height: 1.4;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+  opacity: 0; transform: translateY(calc(100% + 24px));
+  transition: transform var(--hs-t-toast-in) ease, opacity var(--hs-t-toast-in) ease;
+}
+.hs-toast[data-mounted="true"] { opacity: 1; transform: translateY(0) }
+.hs-toast[data-leaving="true"] { opacity: 0; transform: translateY(calc(100% + 24px)); transition-duration: var(--hs-t-toast-out) }
+.hs-toast[data-quiet="true"] { transform: none; transition-property: opacity }   /* vindo do teclado: só opacidade */
+.hs-toast[data-dragging="true"] { transition: none }
+.hs-toast__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hs-cyan-mark); flex-shrink: 0 }
+.hs-toast__msg { margin: 0; min-width: 0; overflow-wrap: anywhere }
+.hs-toast__act { flex-shrink: 0; min-height: 36px; padding: 0 10px; border-radius: var(--hs-r-md); color: var(--hs-pink-ink); font-weight: 600; font-size: var(--hs-fs-sm) }
+.hs-toast__x { flex-shrink: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--hs-r-md); color: var(--hs-muted) }
+.hs-toast__x svg { width: 14px; height: 14px }
+.hs-toast__act, .hs-toast__x { transition: transform var(--hs-t-press) var(--hs-ease-out), background-color var(--hs-t-hover) ease }
+.hs-toast__act:active, .hs-toast__x:active { transform: scale(.97) }
+@media (hover: hover) and (pointer: fine) { .hs-toast__act:hover, .hs-toast__x:hover { background: var(--hs-surface-2) } }
+
+
+/* -------------------------------------------------------------------------
+   16. Paleta de comandos (Cmd/Ctrl+K e "/"). <dialog> nativo montado pelo
+   ui.js. Abre e fecha SEM animação: é ação de teclado, repetida o dia todo.
+   ------------------------------------------------------------------------- */
+.hs-pal {
+  padding: 0; border: 1px solid var(--hs-line-strong); border-radius: var(--hs-r-lg);
+  background: var(--hs-surface); color: var(--hs-ink); box-shadow: var(--hs-shadow-pop);
+  width: min(640px, calc(100% - 32px)); max-width: none; max-height: min(560px, 76dvh);
+  margin: 12vh auto auto; overflow: hidden;
+}
+.hs-pal::backdrop { background: var(--hs-scrim) }
+.hs-pal__in { display: flex; flex-direction: column; max-height: inherit }
+.hs-pal__field { display: flex; align-items: center; gap: 10px; padding: 0 12px 0 16px; border-bottom: 1px solid var(--hs-line) }
+.hs-pal__field:focus-within { box-shadow: inset 0 -2px 0 var(--hs-focus) }
+.hs-pal__field svg { width: 18px; height: 18px; color: var(--hs-muted); flex-shrink: 0 }
+.hs-pal__q { flex: 1; min-width: 0; height: 58px; border: 0; background: none; outline: none; font-size: 16px }
+.hs-pal__q::placeholder { color: var(--hs-muted); opacity: 1 }
+.hs-pal__list { list-style: none; margin: 0; padding: 8px; overflow-y: auto; overscroll-behavior: contain }
+.hs-pal__grp { font: 500 11.5px/1 var(--hs-mono); color: var(--hs-muted); padding: 12px 10px 6px }
+.hs-pal__opt {
+  display: grid; grid-template-columns: minmax(64px, auto) minmax(0, 1fr) auto; gap: 12px; align-items: center;
+  min-height: 46px; padding: 6px 10px; border-radius: var(--hs-r-md); cursor: pointer;
+}
+.hs-pal__c { font: 600 12px/1.2 var(--hs-mono); color: var(--hs-muted); white-space: nowrap }
+.hs-pal__t { min-width: 0; overflow-wrap: anywhere }
+.hs-pal__d { font-size: 13px; color: var(--hs-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 22ch }
+.hs-pal__opt[aria-selected="true"] { background: var(--hs-surface-2); box-shadow: inset 2px 0 0 var(--hs-pink) }
+.hs-pal__opt[aria-selected="true"] .hs-pal__c { color: var(--hs-pink-ink) }
+.hs-pal__empty { padding: 20px 12px; color: var(--hs-muted) }
+.hs-pal__foot { display: flex; gap: 16px; padding: 10px 16px; border-top: 1px solid var(--hs-line); font: 500 11.5px/1 var(--hs-mono); color: var(--hs-muted); flex-wrap: wrap }
+@media (pointer: coarse) { .hs-pal__foot { display: none } }
+@media (max-width: 639px) {
+  .hs-pal { margin-top: calc(8px + env(safe-area-inset-top, 0px)); width: calc(100% - 16px) }
+  .hs-pal__opt { grid-template-columns: minmax(56px, auto) minmax(0, 1fr) }
+  .hs-pal__d { display: none }
+}
+
+
+/* -------------------------------------------------------------------------
+   17. Foco: anel ciano, bem visível nos dois temas (10,5:1 e 6,5:1).
+   ------------------------------------------------------------------------- */
+:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 3px }
+.hs-card:focus-visible, .hs-card__link:focus-visible { outline-offset: 2px }
+.hs-card__link:focus-visible { outline: none }
+.hs-card__link:focus-visible::after { outline: 2px solid var(--hs-focus); outline-offset: 2px }
+
+
+/* -------------------------------------------------------------------------
+   18. Movimento: keyframes e utilitários.
+   Entradas: 16 a 30px, 500 a 820ms, curva expo-out, cascata com atrasos
+   não uniformes. Tudo com fill "both", para nada piscar no estado final.
+   ------------------------------------------------------------------------- */
+@keyframes hs-fade { from { opacity: 0 } }
+@keyframes hs-rise { from { opacity: 0; transform: translateY(var(--hs-dy, 24px)); filter: blur(var(--hs-blur, 0px)) } }
+@keyframes hs-materialize { from { opacity: 0; transform: scale(.9); filter: blur(8px) } }
+@keyframes hs-wipe { from { clip-path: inset(-30% 100% -30% -4%) } to { clip-path: inset(-30% -10% -30% -4%) } }
+@keyframes hs-track { from { transform: translateX(-100%) } }
+@keyframes hs-thread { from { transform: scaleX(0) } }
+@keyframes hs-draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+@keyframes hs-ring { from { opacity: 0; transform: rotate(-40deg) scale(.94) } }
+@keyframes hs-blink { 0%, 49% { opacity: 1 } 50%, 100% { opacity: .15 } }
+@keyframes hs-clip-up { from { clip-path: inset(100% 0 0 0); transform: translateY(12px) } to { clip-path: inset(0 0 0 0) } }
+
+/* 18a. Entrada da página (carga). A classe hs-intro é posta pelo script do
+   <head> (ver BASE.md). Sem ela, nada anima e tudo aparece. Não depende do
+   ui.js: se um script falhar, as animações terminam visíveis do mesmo jeito.
+   Uso: class="hs-enter" style="--hs-delay:300ms; --hs-dy:22px; --hs-dur:700ms" */
+.hs-intro .hs-enter {
+  animation: hs-rise calc(var(--hs-dur, 700ms) * var(--hs-tempo)) var(--hs-ease-enter) calc(var(--hs-delay, 0ms) * var(--hs-tempo)) both;
+}
+.hs-intro .hs-enter--fade { animation-name: hs-fade; animation-timing-function: ease }
+.hs-intro .hs-enter--pop { animation-name: hs-materialize }
+.hs-intro .hs-enter--thread { animation-name: hs-thread }
+.hs-intro .hs-enter--clip { animation-name: hs-clip-up }
+.hs-intro--short { --hs-tempo: .55 }   /* segunda carga na mesma sessão: a mesma coreografia, mais curta */
+
+/* 18b. Revelação ao entrar na tela (uma vez). Marque com data-hs-reveal.
+   O ui.js só esconde (hs-armed) o que está abaixo da dobra e com observador
+   ativo; ao entrar, põe hs-in. Rolagem por teclado, atalho ou paleta põe
+   hs-instant: aparece sem animar.
+   Valores: "" (sobe 24px), "lead" (sobe 30px com desfoque), "fade", "clip". */
+.hs-armed { opacity: 0 }
+.hs-armed.hs-in { opacity: 1; animation: hs-rise var(--hs-t-enter) var(--hs-ease-enter) var(--hs-d, 0ms) both }
+[data-hs-reveal="lead"].hs-in { --hs-dy: 30px; --hs-blur: 4px }
+[data-hs-reveal="fade"].hs-in { animation-name: hs-fade; animation-duration: 520ms; animation-timing-function: ease }
+[data-hs-reveal="clip"].hs-in { animation-name: hs-clip-up }
+.hs-armed.hs-in.hs-instant { animation: none }
+
+
+/* -------------------------------------------------------------------------
+   19. Troca de tema e transição entre páginas (View Transitions).
+   Tema: o tema novo se abre em círculo a partir do botão. Pelo teclado ou
+   pela paleta, troca direto (o ui.js nem chama a transição).
+   Páginas: a barra fica parada (hs-bar), o título viaja (hs-title) e o
+   resto cruza: a página antiga sai em 180ms, a nova entra em 380ms.
+   ------------------------------------------------------------------------- */
+:root.hs-vt-theme * { view-transition-name: none !important }
+:root.hs-vt-theme::view-transition-old(root) { animation: none }
+:root.hs-vt-theme::view-transition-new(root) { animation: hs-theme-in var(--hs-t-theme) var(--hs-ease-out) }
+:root.hs-vt-theme::view-transition-old(root), :root.hs-vt-theme::view-transition-new(root) { mix-blend-mode: normal }
+@keyframes hs-theme-in {
+  from { clip-path: circle(0 at var(--hs-vt-x, 100%) var(--hs-vt-y, 0)) }
+  to { clip-path: circle(var(--hs-vt-r, 150vmax) at var(--hs-vt-x, 100%) var(--hs-vt-y, 0)) }
+}
+@keyframes hs-vt-out { to { opacity: 0 } }
+@keyframes hs-vt-in { from { opacity: 0; transform: translateY(16px) } }
+.hs-page-title { view-transition-name: hs-title }   /* um por página: o título principal */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto }
+  ::view-transition-old(root) { animation: hs-vt-out 180ms var(--hs-ease-out) both }
+  ::view-transition-new(root) { animation: hs-vt-in 380ms var(--hs-ease-enter) both }
+  ::view-transition-group(hs-title) { animation-duration: 520ms; animation-timing-function: var(--hs-ease-enter) }
+  ::view-transition-old(hs-title) { animation: hs-vt-out 160ms ease both }
+  ::view-transition-new(hs-title) { animation: hs-fade 360ms ease 80ms both }
+}
+
+
+/* -------------------------------------------------------------------------
+   20. Transparência reduzida: vidro vira cor sólida.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-transparency: reduce) {
+  .hs-bar { background: var(--hs-bg); -webkit-backdrop-filter: none; backdrop-filter: none }
+}
+
+
+/* -------------------------------------------------------------------------
+   21. Movimento reduzido: fica opacidade e cor; saem deslocamento, escala,
+   desfoque, giro e atrasos. A entrada vira um fade de 400ms, tudo junto.
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .hs-intro .hs-enter, .hs-intro .hs-enter--pop, .hs-intro .hs-enter--clip, .hs-armed.hs-in {
+    animation-name: hs-fade; animation-duration: 400ms; animation-delay: 0ms; animation-timing-function: ease;
+  }
+  .hs-intro .hs-enter--thread { animation: hs-fade 400ms ease both }
+  .hs-armed.hs-in.hs-instant { animation: none }
+  .hs-btn:active, .hs-icon-btn:active, .hs-search:active, .hs-link:active, .hs-brand:active, .hs-nav a:active,
+  .hs-back:active, .hs-chip--btn:active, .hs-press:active, .hs-card--link:active, .hs-toast__act:active,
+  .hs-toast__x:active, .hs-check input:active { transform: none }
+  .hs-link:hover svg { transform: none }
+  .hs-check input::after { transition: opacity 120ms ease }
+  .hs-check input:checked::after { transform: translateY(-1px) rotate(-45deg) }
+  .hs-toast, .hs-toast[data-leaving="true"] { transform: none; transition-property: opacity }
+  :root.hs-vt-theme::view-transition-new(root) { animation: hs-fade 300ms ease }
+}

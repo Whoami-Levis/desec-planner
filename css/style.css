@@ -1,0 +1,872 @@
+/* =========================================================================
+   Planner Desec Pentest (css/style.css)
+   Só o que é do painel. Tokens, componentes e movimento comuns vêm de
+   assets/base.css, carregado antes. Classes daqui: prefixo p-.
+   Direção "Console de operações": a data prevista é o número protagonista,
+   rosa é o sinal (concluído, ação principal), ciano é o "agora/próximo".
+   ========================================================================= */
+
+/* barra presa de abas: a âncora precisa descontar a barra do HubSec e a das abas */
+html { scroll-padding-top: calc(var(--hs-bar-h) + env(safe-area-inset-top, 0px) + 72px) }
+
+/* textos do painel */
+.p-text { color: var(--hs-muted); max-width: 68ch; margin-bottom: var(--hs-s5); font-size: 17px; text-wrap: pretty }
+.p-p { margin-top: 10px; max-width: 68ch }
+.p-note { font-size: var(--hs-fs-sm); margin-top: 12px; max-width: 68ch }
+.p-mt { margin-top: var(--hs-s5) }
+.p-a, .p-prose a { color: var(--hs-pink-ink); text-underline-offset: 3px }
+.p-prose { margin-top: 12px }
+.p-prose p + p { margin-top: .8em }
+.hs-card > .hs-h3 + * { margin-top: 12px }
+.p-warn {
+  margin-top: 14px; padding: 12px 14px; border-radius: var(--hs-r-md); font-size: 15px;
+  background: color-mix(in srgb, var(--hs-pink) 8%, var(--hs-surface-2)); box-shadow: inset 3px 0 0 var(--hs-pink);
+}
+
+
+/* -------------------------------------------------------------------------
+   Topo
+   ------------------------------------------------------------------------- */
+.p-head { padding-top: clamp(24px, 4vw, 56px); display: grid; gap: 0 }
+.p-head__id { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; min-width: 0 }
+.p-head__src { font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted) }
+.p-head__main {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px clamp(24px, 4vw, 64px);
+  align-items: end; margin-top: clamp(12px, 1.6vw, 22px); padding-bottom: clamp(18px, 2.6vw, 30px);
+}
+@media (min-width: 900px) { .p-head__main { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) } }
+.p-head__text { min-width: 0 }
+.p-title { max-width: 14ch }
+.p-lede { margin-top: clamp(14px, 2vw, 22px); max-width: 40ch }
+.p-head__thread { margin-bottom: var(--hs-s5) }
+
+/* a data prevista: o número protagonista */
+.p-result { min-width: 0; padding-left: clamp(14px, 1.6vw, 22px); border-left: 2px solid var(--hs-pink) }
+.p-result__label { font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted) }
+.p-result__date {
+  font: 800 clamp(38px, 5.2vw, 74px)/1 var(--hs-mono); font-variation-settings: "wdth" 100;
+  letter-spacing: -.06em; font-variant-numeric: tabular-nums; margin: 10px 0 14px; white-space: nowrap;
+}
+.p-result__date .p-y { color: var(--hs-muted); font-weight: 600 }
+.p-result__sub { color: var(--hs-muted); font-size: 15px; max-width: 36ch }
+.p-result__sub b { color: var(--hs-ink); font-weight: 600 }
+
+.p-tools { display: grid; gap: var(--hs-gap); grid-template-columns: minmax(0, 1fr) }
+
+/* controles: campos da base em grade que reflui */
+.p-controls {
+  display: grid; gap: 14px 16px; align-items: end;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.p-scen, .p-reset { grid-column: 1 / -1 }
+@media (min-width: 720px) {
+  .p-controls { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+  .p-scen { grid-column: span 3 } .p-reset { grid-column: span 1 }
+}
+@media (min-width: 1100px) {
+  .p-controls { grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, .85fr)) minmax(0, 2fr) auto }
+  .p-scen, .p-reset { grid-column: auto }
+}
+.p-controls .hs-input { font-variant-numeric: tabular-nums; min-width: 0 }
+.p-scen { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 6px }
+.p-scen legend { padding: 0; margin-bottom: 6px }
+
+/* seletor segmentado (cenário e tipo do glossário) */
+.p-seg { display: flex; min-height: 44px; border: 1px solid var(--hs-line-input); border-radius: var(--hs-r-md); background: var(--hs-surface-3); padding: 3px; gap: 3px; min-width: 0 }
+.p-seg button {
+  flex: 1 1 0; min-width: 0; border-radius: 5px; padding: 4px 8px; line-height: 1.15; color: var(--hs-muted);
+  font-size: 14px; font-weight: 600; display: grid; place-items: center; text-align: center;
+  transition: transform var(--hs-t-press) var(--hs-ease-out), background-color var(--hs-t-hover) ease, color var(--hs-t-hover) ease;
+}
+.p-seg button small { display: block; font: 500 11.5px/1.2 var(--hs-mono); font-variant-numeric: tabular-nums; margin-top: 2px; color: inherit; opacity: .85 }
+.p-seg button[aria-pressed="true"] { background: var(--hs-pink-fill); color: var(--hs-on-pink) }
+.p-seg button:active { transform: scale(.97) }
+.p-seg--light button[aria-pressed="true"] { background: var(--hs-ink); color: var(--hs-bg) }
+@media (hover: hover) and (pointer: fine) {
+  .p-seg button:not([aria-pressed="true"]):hover { color: var(--hs-ink); background: var(--hs-surface-2) }
+}
+.p-reset { justify-self: start }
+@media (min-width: 1100px) { .p-reset { justify-self: auto } }
+
+/* -------------------------------------------------------------------------
+   Gráfico das semanas (renderChart em app.js). Instrumento: números em mono,
+   rosa = concluída, ciano = agora, neutros para o resto. Três faixas que
+   dividem a mesma largura (a calha da direita guarda os rótulos das guias e
+   da curva): área (guias, barras, curva, marcas), trilho das fases, meses.
+   ------------------------------------------------------------------------- */
+.p-chart { margin: 0; min-width: 0;
+  --p-vac: color-mix(in srgb, var(--hs-muted) 78%, transparent);
+  --p-norm: color-mix(in srgb, var(--hs-muted) 46%, transparent);
+  --p-gut: 46px; --p-gap: 3px; --p-h: clamp(128px, 15vw, 176px);
+}
+.p-chart__top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 20px; flex-wrap: wrap; margin-bottom: 10px }
+.p-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--hs-muted) }
+.p-legend span { display: inline-flex; align-items: center; gap: 7px }
+.p-legend span[hidden] { display: none }
+.p-sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0 }
+.p-sw--vac { background: var(--hs-muted); opacity: .78 }
+.p-sw--norm { background: var(--hs-muted); opacity: .46 }
+.p-sw--past { background: var(--hs-pink) }
+.p-sw--now { background: var(--hs-cyan-mark) }
+.p-sw--cum { width: 16px; height: 2px; border-radius: 1px; background: var(--hs-ink); opacity: .7 }
+
+.p-plot { position: relative; padding-right: var(--p-gut); outline: none; border-radius: var(--hs-r-md); touch-action: pan-y; -webkit-user-select: none; user-select: none }
+.p-plot:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 6px }
+.p-lane { position: relative; height: 10px }
+.p-plot.has-vpn .p-lane { height: 22px }
+.p-area { position: relative; height: var(--p-h) }
+
+/* linhas-guia nos patamares reais */
+.p-guides, .p-marks { position: absolute; inset: 0; pointer-events: none }
+.p-guide { position: absolute; left: 0; right: calc(-1 * var(--p-gut) + 40px); height: 0; border-top: 1px dashed var(--hs-line-strong) }
+.p-guide b { position: absolute; left: calc(100% + 4px); top: 0; transform: translateY(-50%); font: 500 11px/1 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-muted); white-space: nowrap }
+
+/* barras: coluna inteira = alvo; a barra pintada fica dentro, ancorada na base */
+.p-strip { position: absolute; inset: 0; display: flex; align-items: stretch; border-bottom: 1px solid var(--hs-line-strong) }
+.p-wk { position: relative; flex: 1 1 0; min-width: 0; display: flex; align-items: flex-end; padding-inline: calc(var(--p-gap) / 2) }
+.p-wk > i { display: block; width: 100%; border-radius: 3px 3px 0 0; background: var(--p-norm); transform-origin: 50% 100%; transition: opacity var(--hs-t-hover) ease, background-color var(--hs-t-hover) ease }
+.p-wk.is-vac > i { background: var(--p-vac) }
+.p-wk.is-past > i { background: var(--hs-pink) }
+.p-wk.is-now > i { background: var(--hs-cyan-mark) }
+/* depois do vencimento da VPN: hachura rosa discreta sobre a cor da semana */
+.p-wk.is-over > i { background-image: repeating-linear-gradient(135deg, color-mix(in srgb, var(--hs-pink) 55%, transparent) 0 1.5px, transparent 1.5px 5px) }
+.p-wk.is-over::before { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--hs-pink) 4%, transparent); pointer-events: none }
+.p-plot.has-act .p-wk:not(.is-on) > i { opacity: .42 }
+.p-wk.is-on::after { content: ""; position: absolute; inset: 0 calc(var(--p-gap) / -2 + 0px); background: color-mix(in srgb, var(--hs-ink) 5%, transparent); border-radius: 3px 3px 0 0; pointer-events: none }
+@media (max-width: 639px) { .p-wk > i { border-radius: 2px 2px 0 0 } }
+
+/* curva do acumulado: fina, tinta com opacidade; o halo da cor do cartão a separa das barras */
+.p-cum { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none }
+.p-cum path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round }
+.p-cum__halo { stroke: var(--hs-surface); stroke-width: 4.5; opacity: .7 }
+.p-cum__line { stroke: var(--hs-ink); stroke-width: 1.5; opacity: .72 }
+.p-cdot, .p-adot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--hs-ink); box-shadow: 0 0 0 2px var(--hs-surface) }
+.p-cdot { opacity: .8 }
+.p-adot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; background: var(--hs-surface); box-shadow: inset 0 0 0 2px var(--hs-ink), 0 0 0 2px var(--hs-surface) }
+.p-adot[hidden] { display: none }
+.p-clbl { position: absolute; left: calc(100% + 8px); transform: translateY(-50%); font: 500 11px/1 var(--hs-mono); color: var(--hs-muted); white-space: nowrap }
+.p-clbl b, .p-vac__l b, .p-vpn__l b { color: var(--hs-ink); font-weight: 700 }
+/* fim das férias: fio pontilhado do topo até a curva, rótulo no topo */
+.p-vac { position: absolute; top: 0; width: 0; border-left: 1px dotted color-mix(in srgb, var(--hs-ink) 45%, transparent) }
+.p-vac__l { position: absolute; top: 0; padding-left: 6px; font: 500 11px/1.2 var(--hs-mono); color: var(--hs-muted); white-space: nowrap }
+.p-vac__l .p-vac__x { font-style: normal }
+@media (max-width: 639px) { .p-vac__l .p-vac__x { display: none } }
+.p-vac__l.is-flip { transform: translateX(-100%); padding: 0 6px 0 0 }
+/* VPN: tracejado rosa na data; o rótulo mora na faixa de cima */
+.p-vpn { position: absolute; top: -12px; bottom: 0; width: 2px; margin-left: -1px; background: repeating-linear-gradient(to bottom, var(--hs-pink) 0 5px, transparent 5px 9px) }
+.p-vpn__l { position: absolute; bottom: 2px; padding-left: 6px; font: 600 11px/1.2 var(--hs-mono); color: var(--hs-pink-ink); white-space: nowrap }
+.p-vpn__l b { color: var(--hs-pink-ink) }
+.p-vpn__l.is-flip { transform: translateX(-100%); padding: 0 6px 0 0 }
+
+/* trilho das fases: segmentos proporcionais; o fio diz o estado */
+.p-rail { display: flex; margin-top: 6px; gap: 2px }
+.p-rs { container-type: inline-size; flex: 0 0 auto; min-width: 0; padding-top: 6px; padding-right: 6px; border-top: 2px solid var(--hs-line-strong); display: flex; align-items: baseline; gap: 6px; font: 500 11px/1.3 var(--hs-mono); color: var(--hs-muted); white-space: nowrap; overflow: hidden; transition: color var(--hs-t-hover) ease }
+.p-rs b { color: var(--hs-ink); font-weight: 700; flex-shrink: 0 }
+.p-rs em { font-style: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis }
+.p-rs.is-done { border-top-color: var(--hs-pink) }
+.p-rs.is-now { border-top-color: var(--hs-cyan-mark) }
+.p-rs.is-now b { color: var(--hs-cyan-ink) }
+.p-rs.is-done b { color: var(--hs-pink-ink) }
+.p-rs.is-on { color: var(--hs-ink); border-top-color: var(--hs-ink) }
+.p-rs.is-on.is-done { border-top-color: var(--hs-pink) }
+.p-rs.is-on.is-now { border-top-color: var(--hs-cyan-mark) }
+@container (max-width: 62px) { .p-rs em { display: none } }
+@container (max-width: 11px) { .p-rs b { display: none } }
+@media (max-width: 719px) { .p-rs em { display: none } .p-rs { padding-right: 0 } }
+
+/* meses */
+.p-months { position: relative; height: 22px; margin-top: 4px }
+.p-months span { position: absolute; top: 0; padding: 4px 0 0 5px; border-left: 1px solid var(--hs-line-strong); font: 500 11px/1.3 var(--hs-mono); color: var(--hs-muted); white-space: nowrap }
+.p-months span.is-start { border-left-color: transparent; padding-left: 0 }
+
+/* leitor: linha fixa (altura reservada), nada pula quando muda */
+.p-read { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--hs-line); display: grid; gap: 3px; align-content: start; height: calc(13.5px * 1.45 * 2 + 3px + 11px); font-size: 13.5px; line-height: 1.45; color: var(--hs-muted); overflow: hidden }
+.p-read__a, .p-read__b { display: block; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.p-read__sep { font-style: normal; color: var(--hs-dim); white-space: pre }
+.p-read__a b { color: var(--hs-ink); font-weight: 650 }
+.p-read__n { font: 600 12.5px/1 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-ink) }
+.p-read__tag { font: 500 11.5px/1 var(--hs-mono) }
+.p-read__tag.is-now { color: var(--hs-cyan-ink) }
+.p-read__tag.is-past { color: var(--hs-pink-ink) }
+.p-read__tag.is-over { color: var(--hs-pink-ink) }
+@media (max-width: 639px) {
+  .p-chart { --p-gut: 38px; --p-h: 132px }
+  .p-read { height: calc(13.5px * 1.45 * 3 + 3px + 11px) }
+  .p-read__a { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2 }
+}
+/* teclado: troca seca */
+.p-plot.is-kbd .p-wk > i, .p-plot.is-kbd .p-rs { transition: none }
+@media (hover: hover) and (pointer: fine) { .p-plot { cursor: crosshair } }
+
+/* Entrada (só na primeira montagem e com hs-intro): as barras crescem em onda
+   com atrasos em curva; o trilho e os meses chegam por opacidade; depois a
+   curva se desenha da esquerda para a direita (clip-path) e as marcas aparecem.
+   Mudar um número, o cenário ou o tema redesenha sem animar (is-first sai). */
+@keyframes p-grow { from { opacity: 0; transform: scaleY(.12) } }
+@keyframes p-draw { from { clip-path: inset(-8px 100% -8px -8px) } to { clip-path: inset(-8px -8px -8px -8px) } }
+.hs-intro .p-plot.is-first .p-wk > i {
+  animation: p-grow calc(560ms * var(--hs-tempo)) var(--hs-ease-enter) calc(var(--d, 0ms) * var(--hs-tempo)) both;
+}
+.hs-intro .p-plot.is-first :is(.p-rail, .p-months, .p-guides) { animation: hs-fade calc(480ms * var(--hs-tempo)) ease calc(700ms * var(--hs-tempo)) both }
+.hs-intro .p-plot.is-first .p-cum { animation: p-draw calc(720ms * var(--hs-tempo)) var(--hs-ease-draw) calc(1050ms * var(--hs-tempo)) both }
+.hs-intro .p-plot.is-first :is(.p-marks, .p-lane) { animation: hs-fade calc(360ms * var(--hs-tempo)) ease calc(1650ms * var(--hs-tempo)) both }
+
+
+/* -------------------------------------------------------------------------
+   Abas: barra de vidro presa abaixo da barra do HubSec. No celular, rola na
+   horizontal dentro dela. Indicador: cópia da lista no estado ativo,
+   recortada por clip-path (texto e fundo trocam juntos).
+   ------------------------------------------------------------------------- */
+.p-tabs {
+  position: sticky; top: calc(var(--hs-bar-h) + env(safe-area-inset-top, 0px)); z-index: 25;
+  margin-top: clamp(20px, 3vw, 36px);
+  background: var(--hs-glass); -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  border-block: 1px solid var(--hs-line);
+}
+@media (prefers-reduced-transparency: reduce) { .p-tabs { background: var(--hs-bg); -webkit-backdrop-filter: none; backdrop-filter: none } }
+.p-tabs__wrap { padding-inline: 0 }
+.p-tabs__scroll {
+  overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
+  padding-inline: max(var(--hs-gutter), env(safe-area-inset-left, 0px)) max(var(--hs-gutter), env(safe-area-inset-right, 0px));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 var(--hs-gutter), #000 calc(100% - var(--hs-gutter)), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 var(--hs-gutter), #000 calc(100% - var(--hs-gutter)), transparent 100%);
+}
+.p-tabs__scroll::-webkit-scrollbar { display: none }
+.p-tabs__in { position: relative; display: inline-block; vertical-align: top; min-width: 100% }
+.p-tabs__list, .p-tabs__copy { display: flex; gap: 2px; padding-block: 7px }
+.p-tabs__list a, .p-tabs__copy span {
+  display: inline-flex; align-items: center; flex-shrink: 0; min-height: 42px; padding: 0 14px;
+  border-radius: var(--hs-r-md); font-size: 15px; font-weight: 600; white-space: nowrap; text-decoration: none;
+}
+.p-tabs__list a { color: var(--hs-muted); transition: color var(--hs-t-hover) ease, transform var(--hs-t-press) var(--hs-ease-out) }
+.p-tabs__list a:active { transform: scale(.97) }
+.p-tabs__list a:focus-visible { outline-offset: -2px }
+@media (hover: hover) and (pointer: fine) { .p-tabs__list a:hover { color: var(--hs-ink) } }
+/* a cópia: cada rótulo no estado ativo, com fio rosa embaixo; o recorte mostra só o ativo */
+.p-tabs__copy {
+  position: absolute; inset: 0; pointer-events: none;
+  clip-path: inset(0 100% 0 0 round var(--hs-r-md));
+  transition: clip-path 250ms var(--hs-ease-in-out);
+}
+.p-tabs__copy span { color: var(--hs-ink); background: var(--hs-surface-2); box-shadow: inset 0 -2px 0 var(--hs-pink), inset 0 0 0 1px var(--hs-line) }
+.p-tabs__copy.is-instant { transition: none }
+html:not(.hs-js) .p-tabs__copy { display: none }
+/* sem a cópia (script falhou depois do head), a aba ativa ainda se marca sozinha */
+.p-tabs__in:not(.has-copy) .p-tabs__list a[aria-selected="true"] { color: var(--hs-ink); box-shadow: inset 0 -2px 0 var(--hs-pink) }
+
+
+/* -------------------------------------------------------------------------
+   Painéis
+   ------------------------------------------------------------------------- */
+.p-panels { padding-block: clamp(20px, 3vw, 32px) clamp(40px, 6vw, 72px) }
+/* sem JavaScript, todo o conteúdo fixo aparece, um painel embaixo do outro */
+html:not(.hs-js) .p-panel[hidden] { display: block !important; margin-top: var(--hs-s7) }
+/* e o que só funciona com script não aparece (controles, exportação, grafo, formulários) */
+html:not(.hs-js) :is(.p-tools, .p-result, .p-tabs, .p-cal, #p-grafo, .p-toolbar, .p-filter, .p-refform, .p-refio, .p-copy, .p-overall) { display: none !important }
+.p-meter { position: relative; height: 10px; border-radius: 5px; background: var(--hs-surface-3); box-shadow: inset 0 0 0 1px var(--hs-line-strong) }
+.p-meter > span { position: absolute; left: 0; top: 0; bottom: 0; border-radius: inherit; background: var(--hs-pink); width: 0 }
+.p-meter > i { position: absolute; top: -5px; bottom: -5px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--hs-cyan-mark) }
+.p-count { margin: 16px 0 6px }
+.p-toolbar { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: flex-end }
+.p-grow { flex: 1 1 260px }
+.p-actions { display: flex; flex-wrap: wrap; gap: 8px }
+
+/* Plano: status */
+.p-status, #status { display: flex; flex-direction: column; gap: 14px }
+#status { flex: 1 }
+@media (min-width: 1024px) { .p-plan > .p-cal { grid-row: span 3 } }
+.p-st__big { font: 800 clamp(28px, 3.4vw, 44px)/1.05 var(--hs-mono); letter-spacing: -.045em; font-variant-numeric: tabular-nums; text-wrap: balance }
+.p-st__big.is-late { color: var(--hs-pink-ink) }
+.p-st__big.is-wait { color: var(--hs-cyan-ink) }
+.p-st__lbl { display: flex; align-items: center; gap: 8px; font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted) }
+.p-st__lbl::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hs-cyan-mark) }
+.p-st__lbl.is-late::before { background: var(--hs-pink) }
+.p-st__txt { max-width: 60ch }
+.p-st__foot { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; color: var(--hs-muted) }
+.p-st__foot b { color: var(--hs-ink); font: 600 13px/1.4 var(--hs-mono); font-variant-numeric: tabular-nums }
+.p-st__nums { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--hs-line); border: 1px solid var(--hs-line); border-radius: var(--hs-r-md); overflow: hidden; margin-top: auto }
+.p-st__nums div { background: var(--hs-surface); padding: 12px 14px; min-width: 0 }
+.p-st__nums b { display: block; font: 700 clamp(17px, 1.8vw, 22px)/1.15 var(--hs-mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.p-st__nums span { font-size: 13px; color: var(--hs-muted) }
+@media (max-width: 419px) { .p-st__nums { grid-template-columns: minmax(0, 1fr) } }
+
+/* Plano: calendário */
+.p-cal { display: flex; flex-direction: column; gap: 14px }
+.p-cal__head { display: flex; align-items: center; gap: 10px }
+.p-cal__ic { width: 22px; height: 22px; color: var(--hs-pink-ink); flex-shrink: 0 }
+.p-cal__p { font-size: 15px }
+.p-cal__lt { margin-top: 4px }
+.p-cal__list { list-style: none; margin: -6px 0 0; padding: 0; display: grid }
+.p-cal__list li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--hs-line); font-size: 14px }
+.p-cal__list li:first-child { border-top: 0 }
+.p-cal__list .hs-meta { white-space: nowrap }
+.p-cal__list .is-late { color: var(--hs-pink-ink); font-weight: 600 }
+.p-cal__list .is-empty { grid-template-columns: minmax(0, 1fr); color: var(--hs-muted) }
+.p-cal__btn { align-self: flex-start }
+@media (max-width: 419px) { .p-cal__btn { align-self: stretch } }
+.p-cal__how { margin: 0; padding-left: 1.3em; font-size: 13.5px; color: var(--hs-muted); display: grid; gap: 6px }
+.p-cal__how li::marker { font: 600 12px var(--hs-mono); color: var(--hs-cyan-ink) }
+.p-cal__debug { white-space: pre; font-size: 11px; max-height: 320px; overflow: auto }
+
+/* Plano: fases em linha do tempo */
+.p-phases { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 }
+@media (min-width: 720px) { .p-phases { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px } }
+@media (min-width: 1180px) { .p-phases { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.p-ph { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 2px 12px; padding: 14px 0; border-top: 1px solid var(--hs-line); align-content: start }
+.p-ph__n { grid-row: span 3; font: 800 26px/1 var(--hs-mono); letter-spacing: -.04em; color: var(--hs-dim) }
+.p-ph.is-done .p-ph__n { color: var(--hs-pink-ink) }
+.p-ph.is-now .p-ph__n { color: var(--hs-cyan-ink) }
+.p-ph__name { font-weight: 600; line-height: 1.3 }
+.p-ph__when { font: 500 12.5px/1.5 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-ink) }
+.p-ph__meta { font-size: 13.5px; color: var(--hs-muted) }
+.p-ph__bar { grid-column: 2; height: 3px; border-radius: 2px; background: var(--hs-surface-3); margin-top: 8px; position: relative; overflow: hidden }
+.p-ph__bar span { position: absolute; inset: 0; background: var(--hs-pink); transform-origin: 0 50% }
+
+
+/* -------------------------------------------------------------------------
+   Módulos do curso. Uma faixa por fase (semana do plano oficial): cabeçalho com
+   o progresso de vídeo (fato) e de estudo (estimativa), laboratórios e
+   conquistas; depois uma linha por módulo do curso. A borda de baixo da
+   linha enche de rosa com o vídeo assistido. As aulas só existem no DOM
+   enquanto o módulo está aberto. Abrir, fechar e marcar não animam.
+   ------------------------------------------------------------------------- */
+.p-modhead { display: grid; gap: 16px 32px; align-items: center; grid-template-columns: minmax(0, 1fr); margin-bottom: 18px }
+.p-modhead .p-text { margin: 0 }
+@media (min-width: 900px) { .p-modhead { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) } }
+.p-overall { display: grid; gap: 10px }
+.p-overall__n { font: 800 clamp(28px, 3vw, 38px)/1 var(--hs-mono); letter-spacing: -.045em; font-variant-numeric: tabular-nums }
+.p-overall__n small { font: 500 .42em/1 var(--hs-sans); color: var(--hs-muted); letter-spacing: 0; margin-left: .4em }
+.p-overall__t { display: grid; gap: 2px; font-size: 13.5px; color: var(--hs-muted) }
+.p-overall__t b { font: 600 12.5px/1.5 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-ink) }
+
+/* filtro: régua de números, uma linha em qualquer largura a partir de 420px */
+.p-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 20px }
+.p-tape { display: flex; flex-wrap: wrap; gap: 3px; padding: 3px; border: 1px solid var(--hs-line-input); border-radius: var(--hs-r-md); background: var(--hs-surface-3); min-width: 0 }
+.p-tape button {
+  min-width: 38px; min-height: 38px; padding: 0 8px; border-radius: 5px; color: var(--hs-muted);
+  font: 600 13px/1 var(--hs-mono); font-variant-numeric: tabular-nums;
+  transition: transform var(--hs-t-press) var(--hs-ease-out), background-color var(--hs-t-hover) ease, color var(--hs-t-hover) ease;
+}
+.p-tape .p-tape__all { font: 600 14px/1 var(--hs-sans); padding: 0 12px }
+.p-tape button[aria-pressed="true"] { background: var(--hs-ink); color: var(--hs-bg) }
+.p-tape button:active { transform: scale(.97) }
+.p-tape button:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 1px }
+@media (hover: hover) and (pointer: fine) { .p-tape button:not([aria-pressed="true"]):hover { color: var(--hs-ink); background: var(--hs-surface-2) } }
+.p-tape__lbl { font-size: 14px; color: var(--hs-muted); min-width: 0 }
+.p-tape__lbl b { font: 600 12.5px/1.4 var(--hs-mono); color: var(--hs-ink); margin-right: 6px }
+@media (max-width: 719px) { .p-tape { width: 100% } .p-tape button { flex: 1 0 auto } }
+@media (max-width: 419px) { .p-tape { gap: 2px } .p-tape button { min-width: 0; flex: 1 0 calc((100% - 12px) / 7); padding: 0 } .p-tape .p-tape__all { flex-basis: calc((100% - 12px) / 7 * 2); padding: 0 } }
+
+.p-modlist { display: grid; gap: var(--hs-gap) }
+.p-mphase__head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; align-items: end; padding-bottom: 16px; border-bottom: 1px solid var(--hs-line-strong) }
+@media (min-width: 720px) { .p-mphase__head { grid-template-columns: minmax(0, 1fr) minmax(220px, 19em) } }
+.p-mphase__id { min-width: 0 }
+.p-mphase__t { display: flex; align-items: baseline; gap: 12px; min-width: 0 }
+.p-mphase__n { font: 800 26px/1 var(--hs-mono); color: var(--hs-pink-ink); letter-spacing: -.04em; font-variant-numeric: tabular-nums; flex-shrink: 0 }
+.p-mphase__wk { margin: 8px 0 0; font: 500 12px/1.45 var(--hs-mono); color: var(--hs-cyan-ink); letter-spacing: .01em }
+.p-mphase__prog { display: grid; gap: 6px; min-width: 0 }
+.p-mphase__p { font-size: 13.5px; color: var(--hs-muted) }
+.p-mphase__p b, .p-mphase__q { font: 600 12.5px/1.4 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-ink) }
+.p-mphase__q { color: var(--hs-muted); font-weight: 500 }
+.p-mphase__q span { font-family: var(--hs-sans); font-size: 12.5px; margin-left: 4px; color: var(--hs-muted) }
+.p-mphase__x { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px 32px; padding: 16px 0; border-bottom: 1px solid var(--hs-line) }
+@media (min-width: 900px) { .p-mphase__x { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) } }
+.p-mphase__k { font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted); margin-bottom: 8px }
+.p-labs { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px }
+.p-labs li {
+  display: inline-flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 10px; border-radius: var(--hs-r-sm);
+  border: 1px solid var(--hs-line-strong); background: var(--hs-surface-2); font-size: 14px; line-height: 1.3;
+}
+.p-labs li::before { content: "lab"; font: 600 10.5px/1 var(--hs-mono); color: var(--hs-cyan-ink); letter-spacing: .04em; flex-shrink: 0 }
+.p-labs__none { font-size: 14px; color: var(--hs-muted) }
+
+/* conquista no cabeçalho da fase: selo pequeno, nome e o que falta */
+.p-cqs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-items: start }
+.p-cq { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: center; min-width: 0 }
+.p-cq .p-seal { width: 34px; height: 34px }
+.p-cq__t { min-width: 0; display: grid; line-height: 1.3 }
+.p-cq__t b { font-weight: 600; font-size: 14.5px }
+.p-cq__s { font: 500 11.5px/1.45 var(--hs-mono); color: var(--hs-muted) }
+.p-cq.is-won .p-cq__s { color: var(--hs-pink-ink) }
+
+/* linha do módulo do curso */
+.p-mods { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) }
+.p-mod { position: relative; border-bottom: 1px solid var(--hs-line); min-width: 0 }
+.p-mod::after {             /* vídeo assistido: a borda de baixo enche de rosa (estado, não anima) */
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--hs-pink);
+  transform: scaleX(var(--p-w, 0)); transform-origin: 0 50%; pointer-events: none;
+}
+.p-mod.is-done::after { height: 2px; bottom: -1.5px }
+.p-mod__row {
+  display: grid; align-items: center; gap: 2px 12px; padding: 8px 0; min-height: 56px;
+  grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "chk chk chk chk" "c h op gr";
+}
+@media (min-width: 720px) {
+  .p-mod__row { grid-template-columns: minmax(0, 1fr) auto 4.4em auto auto; grid-template-areas: "chk c h op gr"; column-gap: 14px }
+}
+.p-mod__chk { grid-area: chk; min-width: 0; align-items: flex-start; padding-block: 6px }
+.p-mod__chk > span { min-width: 0; display: grid }
+.p-mod__id { font: 500 11.5px/1.35 var(--hs-mono); color: var(--hs-muted) }
+.p-mod__nm { font-weight: 500 }
+.p-mod.is-next .p-mod__id { color: var(--hs-cyan-ink); font-weight: 700 }
+.p-mod__c { grid-area: c; font: 500 12px/1.4 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-muted); min-width: 0; padding-left: 30px }
+.p-mod__c.is-none { font-family: var(--hs-sans); font-size: 13px }
+.p-mod__c > span:not(.p-mod__cs) { white-space: nowrap }
+@media (max-width: 719px) { .p-mod__c > span:not(.p-mod__cs) { display: block } .p-mod__cs { display: none } }
+@media (min-width: 720px) { .p-mod__c { padding-left: 0; text-align: right } }
+.p-mod__h { grid-area: h; font: 600 13px/1 var(--hs-mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--hs-muted); text-align: right }
+.p-mod.is-target { box-shadow: inset 2px 0 0 var(--hs-cyan-mark) }
+.p-mod.is-target .p-mod__row { padding-left: 10px }
+
+.p-mod__open { grid-area: op }
+.p-mod .p-gbtn { grid-area: gr }
+.p-mod__open {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 10px; border-radius: var(--hs-r-md);
+  font-size: 13px; font-weight: 600; color: var(--hs-ink); border: 1px solid var(--hs-line-strong);
+  transition: transform var(--hs-t-press) var(--hs-ease-out), background-color var(--hs-t-hover) ease, border-color var(--hs-t-hover) ease;
+}
+.p-mod__open svg { width: 14px; height: 14px; color: var(--hs-muted) }
+.p-mod__open[aria-expanded="true"] { background: var(--hs-surface-2); border-color: var(--hs-line-input) }
+.p-mod__open[aria-expanded="true"] svg { transform: rotate(180deg); color: var(--hs-ink) }
+.p-mod__open:active { transform: scale(.97) }
+.p-mod__open.is-none { border: 0; padding: 0; min-width: 0; visibility: hidden }
+@media (hover: hover) and (pointer: fine) { .p-mod__open:hover { background: var(--hs-surface-2); border-color: var(--hs-line-input) } }
+.p-gbtn {
+  display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 0 8px; border-radius: var(--hs-r-md);
+  font-size: 13px; font-weight: 600; color: var(--hs-muted);
+  transition: transform var(--hs-t-press) var(--hs-ease-out), color var(--hs-t-hover) ease, background-color var(--hs-t-hover) ease;
+}
+.p-gbtn svg { width: 14px; height: 14px }
+.p-gbtn:active { transform: scale(.97) }
+@media (hover: hover) and (pointer: fine) { .p-gbtn:hover { color: var(--hs-ink); background: var(--hs-surface-2) } }
+@media (max-width: 419px) { .p-gbtn__l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap } }
+
+/* aulas: poço dentro da linha; duas colunas no largo (leitura de cima para baixo) */
+.p-les { margin: 0 0 14px 30px; padding: 12px 14px 10px; border-radius: var(--hs-r-md); background: var(--hs-surface-2); border: 1px solid var(--hs-line) }
+@media (max-width: 419px) { .p-les { margin-left: 0 } }
+.p-les__hint { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; font: 500 11.5px/1.4 var(--hs-mono); color: var(--hs-muted); padding-bottom: 8px; border-bottom: 1px dashed var(--hs-line-strong) }
+.p-les__keys { font-family: var(--hs-sans); font-size: 12.5px }
+@media (hover: none), (pointer: coarse) { .p-les__keys { display: none } }
+.p-les__list { list-style: none; margin: 4px 0 0; padding: 0; counter-reset: le }
+@media (min-width: 1024px) { .p-les__list { columns: 2; column-gap: 32px } }
+.p-le { counter-increment: le; break-inside: avoid; border-bottom: 1px solid var(--hs-line) }
+.p-le:last-child { border-bottom: 0 }
+.p-le__l { display: grid; grid-template-columns: 2.2em 20px minmax(0, 1fr) auto; align-items: start; gap: 10px; padding: 7px 2px; cursor: pointer; min-height: 40px; font-size: 14.5px; line-height: 1.4 }
+.p-le__l::before { content: counter(le, decimal-leading-zero); font: 500 11px/1.9 var(--hs-mono); color: var(--hs-dim); text-align: right; grid-column: 1; grid-row: 1 }
+.p-le__l input {
+  grid-column: 2; grid-row: 1; appearance: none; -webkit-appearance: none; margin: 1px 0 0;
+  width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--hs-line-input); background: var(--hs-surface-3);
+  display: grid; place-items: center; cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, transform var(--hs-t-press) var(--hs-ease-out);
+}
+.p-le__l input::after {
+  content: ""; width: 9px; height: 4.5px; border: solid #fff; border-width: 0 0 2px 2px;
+  transform: translateY(-1px) rotate(-45deg) scale(.6); opacity: 0;
+  transition: transform 160ms var(--hs-ease-out), opacity 120ms ease;
+}
+.p-le__l input:checked { background: var(--hs-pink-fill); border-color: var(--hs-pink-fill) }
+.p-le__l input:checked::after { opacity: 1; transform: translateY(-1px) rotate(-45deg) scale(1) }
+.p-le__l input:active { transform: scale(.92) }
+.p-le__l input:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: 2px }
+.p-le__t { grid-column: 3; min-width: 0; overflow-wrap: anywhere }
+.p-le__l input:checked ~ .p-le__t { color: var(--hs-muted) }
+.p-le__d { grid-column: 4; font: 500 12px/1.75 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-muted); white-space: nowrap; text-align: right }
+.p-le.is-mat .p-le__d { font: 500 10.5px/1 var(--hs-mono); color: var(--hs-cyan-ink); border: 1px solid color-mix(in srgb, var(--hs-cyan-mark) 45%, transparent); border-radius: var(--hs-r-sm); padding: 4px 6px; margin-top: 1px; letter-spacing: .03em }
+@media (hover: hover) and (pointer: fine) { .p-le__l:hover .p-le__t { color: var(--hs-ink) } .p-le__l:hover input:not(:checked) { border-color: var(--hs-cloud-deep) } }
+
+
+/* -------------------------------------------------------------------------
+   Cronograma
+   ------------------------------------------------------------------------- */
+.p-weeks { min-width: 640px }
+#scenTable { min-width: 500px }
+#scenTable tbody th { min-width: 13em }
+.p-weeks td:nth-child(2), .p-weeks th[scope="row"] { white-space: nowrap; font-variant-numeric: tabular-nums }
+.p-weeks th[scope="row"] { font: 600 13px/1.5 var(--hs-mono) }
+.p-weeks th[scope="row"] small { display: block; font: 500 11.5px/1.4 var(--hs-sans); color: var(--hs-muted) }
+.p-weeks tr.is-vac > th { box-shadow: inset 2px 0 0 var(--hs-muted) }
+.p-weeks tr.is-next > th { box-shadow: inset 2px 0 0 var(--hs-cyan-mark) }
+.p-weeks tr.is-next th small { color: var(--hs-cyan-ink) }
+.p-weeks .hs-chips { gap: 4px 6px }
+.p-weeks .hs-chip { font-family: var(--hs-sans); font-size: 13px }
+.p-weeks .hs-chip { flex-wrap: wrap; column-gap: 6px; row-gap: 2px }
+.p-weeks .hs-chip b { font: 600 11.5px/1.3 var(--hs-mono); color: var(--hs-ink); white-space: nowrap }
+.p-weeks .p-cont { white-space: nowrap }
+.p-weeks .hs-chip.is-cont { border-style: dashed; border-color: var(--hs-line-input) }
+/* no celular, cada semana vira um bloco: número, datas e horas numa linha, módulos embaixo */
+@media (max-width: 639px) {
+  .p-weeks { min-width: 0 }
+  .p-weeks, .p-weeks tbody { display: block }
+  .p-weeks thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .p-weeks tr { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 4px 12px; align-items: baseline; padding: 12px 14px; border-top: 1px solid var(--hs-line) }
+  .p-weeks tbody tr:first-child { border-top: 0 }
+  .p-weeks tr > * { padding: 0; border: 0 }
+  .p-weeks tr > td:last-child { grid-column: 1 / -1; margin-top: 6px }
+  .p-weeks th[scope="row"] small { display: inline; margin-left: 6px }
+  .p-weeks tr.is-vac, .p-weeks tr.is-next { box-shadow: inset 2px 0 0 var(--hs-muted) }
+  .p-weeks tr.is-next { box-shadow: inset 2px 0 0 var(--hs-cyan-mark) }
+  .p-weeks tr.is-vac > th, .p-weeks tr.is-next > th { box-shadow: none }
+}
+
+
+/* -------------------------------------------------------------------------
+   Preparação
+   ------------------------------------------------------------------------- */
+.p-prep-sum { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: -8px 0 var(--hs-s5) }
+.p-prep-sum:empty { display: none }
+.p-prep-sum b { font: 800 26px/1 var(--hs-mono); letter-spacing: -.04em; font-variant-numeric: tabular-nums }
+.p-prep-sum .p-meter { flex: 1 1 200px; max-width: 360px }
+.p-check { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px }
+.p-check .hs-check { line-height: 1.45 }
+.p-check .hs-check b { font-weight: 600 }
+.hs-check input:checked + span b { color: inherit }
+.p-tw + .p-check { margin-top: 14px }
+.p-code { position: relative; margin-top: 14px; display: grid; gap: 10px }
+.p-code .hs-pre { white-space: pre; }
+.p-copy { justify-self: start }
+.p-copy__ic { position: relative; width: 16px; height: 16px; flex-shrink: 0 }
+.p-copy__ic svg { position: absolute; inset: 0; width: 16px; height: 16px; transition: opacity 180ms var(--hs-ease-out), transform 180ms var(--hs-ease-out), filter 180ms var(--hs-ease-out) }
+.p-copy__b { opacity: 0; transform: scale(.8); filter: blur(2px); color: var(--hs-cyan-ink) }
+.p-copy.is-done .p-copy__a { opacity: 0; transform: scale(.8); filter: blur(2px) }
+.p-copy.is-done .p-copy__b { opacity: 1; transform: none; filter: none }
+.p-bars { display: grid; gap: 10px; margin-top: 14px }
+.p-bar { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 4.2em; gap: 12px; align-items: center; font-size: 14px }
+.p-bar__b { height: 10px; border-radius: 3px; background: var(--hs-surface-3); box-shadow: inset 0 0 0 1px var(--hs-line); overflow: hidden }
+.p-bar__b span { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--hs-muted) 46%, transparent) }
+.p-bar__v { text-align: right; font: 600 12.5px/1 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-muted); white-space: nowrap }
+.p-bar.is-total { border-top: 1px solid var(--hs-line-strong); padding-top: 10px; font-weight: 600 }
+.p-bar.is-total .p-bar__b span { background: color-mix(in srgb, var(--hs-muted) 78%, transparent) }
+.p-bar.is-total .p-bar__v { color: var(--hs-ink) }
+
+
+/* -------------------------------------------------------------------------
+   Método
+   ------------------------------------------------------------------------- */
+.p-rotina { display: grid; gap: var(--hs-gap); grid-template-columns: minmax(0, 1fr) }
+@media (min-width: 900px) { .p-rotina { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.p-days { list-style: none; margin: 14px 0 0; padding: 0 }
+.p-days li { display: grid; grid-template-columns: minmax(0, 8.5em) minmax(0, 1fr); gap: 4px 14px; padding: 10px 0; border-top: 1px solid var(--hs-line) }
+.p-days__t { font: 600 12.5px/1.6 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-cyan-ink) }
+@media (max-width: 419px) { .p-days li { grid-template-columns: minmax(0, 1fr) } }
+.p-steps { margin: 12px 0 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 12px }
+.p-steps > li { counter-increment: st; position: relative; padding-left: 42px; min-height: 26px; max-width: 76ch }
+.p-steps > li::before {
+  content: counter(st); position: absolute; left: 0; top: -1px;
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--hs-line-strong); font: 700 12px/1 var(--hs-mono); color: var(--hs-cyan-ink);
+}
+.p-steps b { font-weight: 600 }
+@media (min-width: 1024px) { .p-steps--row { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); column-gap: 24px } }
+.p-ev td:last-child { white-space: nowrap }
+.p-ev__b { display: inline-block; margin-right: 6px; padding: 3px 8px; border-radius: var(--hs-r-sm); border: 1px solid var(--hs-line-strong); font: 600 11.5px/1.2 var(--hs-mono); color: var(--hs-muted) }
+.p-ev__b--hi { color: var(--hs-cyan-ink); border-color: color-mix(in srgb, var(--hs-cyan-mark) 55%, transparent) }
+.p-ev__b--mid { color: var(--hs-ink) }
+.p-ev__b--lo { color: var(--hs-pink-ink); border-color: color-mix(in srgb, var(--hs-pink) 55%, transparent) }
+.p-ev { min-width: 620px }
+
+
+/* -------------------------------------------------------------------------
+   Glossário
+   ------------------------------------------------------------------------- */
+.p-seg--light { flex: 0 1 360px }
+.p-gloss { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 40px }
+@media (min-width: 900px) { .p-gloss { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.p-gl { padding: 16px 0; border-top: 1px solid var(--hs-line); min-width: 0 }
+.p-gl dt { display: flex; align-items: center; gap: 8px 10px; flex-wrap: wrap; font-weight: 650; font-size: 17px }
+.p-gl__k { font: 500 11px/1 var(--hs-mono); padding: 4px 7px; border-radius: var(--hs-r-sm); border: 1px solid var(--hs-line-strong); color: var(--hs-muted) }
+.p-gl__k.is-termo { color: var(--hs-cyan-ink) }
+.p-gl dt .p-gbtn { margin-left: auto }
+.p-gl dd { margin: 4px 0 0; color: var(--hs-muted) }
+.p-gl .hs-chips { margin-top: 10px }
+.p-gl .hs-chip { font-family: var(--hs-sans); font-size: 13px; color: var(--hs-ink) }
+.p-gl .hs-chip.is-done { color: var(--hs-muted); text-decoration: line-through; text-decoration-color: var(--hs-pink) }
+.p-empty { grid-column: 1 / -1; padding: 28px; border: 1px dashed var(--hs-line-strong); border-radius: var(--hs-r-lg); color: var(--hs-muted); text-align: center; list-style: none }
+
+
+/* -------------------------------------------------------------------------
+   Grafo. Cores só pelos tokens; o ponto concluído é rosa (sinal).
+   ------------------------------------------------------------------------- */
+.p-gtypes { display: flex; flex-wrap: wrap; gap: 6px; padding-bottom: 4px }
+.p-gtypes .hs-chip--btn { font-family: var(--hs-sans); font-size: 13.5px; gap: 8px }
+.p-gtypes .hs-chip--btn[aria-pressed="false"] { opacity: .6; text-decoration: line-through }
+.p-gt { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; background: var(--p-c) }
+.p-gt--fase { --p-c: var(--hs-surface-2); box-shadow: inset 0 0 0 2.5px var(--hs-muted); width: 12px; height: 12px }
+.p-gt--modulo { --p-c: var(--hs-muted) }
+.p-gt--done { --p-c: var(--hs-pink) }
+.p-gt--termo { --p-c: transparent; box-shadow: inset 0 0 0 1.8px var(--hs-muted) }
+.p-gt--next { --p-c: var(--hs-cyan-mark) }
+.p-gt--ferramenta { --p-c: transparent; border-radius: 2px; box-shadow: inset 0 0 0 2px var(--hs-ink); transform: rotate(45deg) scale(.85) }
+.p-glayout { display: grid; gap: var(--hs-gap); margin-top: 16px; grid-template-columns: minmax(0, 1fr); align-items: start }
+@media (min-width: 1024px) { .p-glayout { grid-template-columns: minmax(0, 1fr) 340px } }
+.p-gstage { position: relative; border: 1px solid var(--hs-line); border-radius: var(--hs-r-lg); background: var(--hs-surface); overflow: hidden; min-width: 0 }
+/* Grafo (js/graph.js). Forma diz o tipo: anel numerado é fase, círculo cheio é módulo do curso,
+   círculo vazado é termo, losango vazado é ferramenta. Cor diz o estado: rosa concluído, ciano o próximo. */
+#graph { display: block; width: 100%; height: clamp(420px, 72vh, 720px); cursor: grab; -webkit-user-select: none; user-select: none; touch-action: none; outline: none; --g-fs: 11.5px }
+#graph:focus-visible { outline: 2px solid var(--hs-focus); outline-offset: -2px; border-radius: var(--hs-r-lg) }
+#graph.dragging { cursor: grabbing }
+#graph .g-grid { fill: var(--hs-line-strong) }
+#graph .g-bg { opacity: .55 }
+#graph .orbit { fill: none; stroke: var(--hs-line-strong); stroke-width: 1; stroke-dasharray: 1.5 5; vector-effect: non-scaling-stroke }
+#graph .trail { fill: none; stroke: var(--hs-line-strong); stroke-width: 2.5; stroke-linecap: round }
+#graph .trail.done { stroke: var(--hs-pink) }
+#graph .edge { fill: none; stroke: var(--hs-muted); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .38 }
+#graph .edge.far { opacity: .2 }
+#graph .edge.spoke { stroke: var(--hs-line-strong); opacity: 1 }
+#graph .edge.spoke.done { stroke: var(--hs-pink); opacity: .7 }
+#graph .edge.peek { stroke: var(--hs-ink); opacity: .9 }
+#graph .edge.hot { stroke: var(--hs-pink); stroke-width: 1.6; opacity: 1 }
+
+#graph .hud { pointer-events: none; transition: opacity 160ms ease }
+#graph .hud-num { font: 700 64px var(--hs-mono); letter-spacing: -.04em; fill: var(--hs-ink); paint-order: stroke; stroke: var(--hs-surface); stroke-width: 10px; stroke-linejoin: round }
+#graph .hud-of { fill: var(--hs-dim); font-weight: 500 }
+#graph .hud-cap { font: 500 calc(var(--g-fs) * .95) var(--hs-mono); fill: var(--hs-muted); paint-order: stroke; stroke: var(--hs-surface); stroke-width: 5px; stroke-linejoin: round }
+#graph.focus .hud { opacity: .25 }
+
+#graph .node { cursor: pointer }
+#graph .node .hit { fill: transparent; stroke: none }
+#graph .node .body { transform-box: fill-box; transform-origin: center; transition: transform var(--hs-t-hover) var(--hs-ease-out) }
+#graph .node .dot { stroke: var(--hs-surface); stroke-width: 1.5 }
+#graph .node .ring { fill: none; stroke: var(--hs-ink); stroke-width: 1.5; opacity: 0; transition: opacity var(--hs-t-hover) ease }
+#graph .node.sel .ring { opacity: 1 }
+#graph .node.modulo .dot { fill: var(--hs-muted) }
+#graph .node.modulo.done .dot { fill: var(--hs-pink) }
+#graph .node.modulo.next .dot { fill: var(--hs-cyan-mark) }
+#graph .node.modulo.next .ring { opacity: 1; stroke: var(--hs-cyan-mark); stroke-dasharray: 2 3 }
+#graph .node.modulo.next.sel .ring { stroke: var(--hs-ink); stroke-dasharray: none }
+#graph .node.termo .dot { fill: var(--hs-surface); stroke: var(--hs-muted); stroke-width: 1.6 }
+#graph .node.ferramenta .dot { fill: var(--hs-surface); stroke: var(--hs-ink); stroke-width: 1.6 }
+#graph .node.fase .dot { fill: var(--hs-surface-2); stroke: var(--hs-line-strong); stroke-width: 3.5 }
+#graph .node.fase .gauge { fill: none; stroke: var(--hs-pink); stroke-width: 3.5 }
+#graph .node.fase .num { font: 700 14px var(--hs-mono); fill: var(--hs-ink); pointer-events: none }
+#graph .node.fase.next .num { fill: var(--hs-cyan-ink) }
+#graph .node.fase.done .dot { fill: var(--hs-pink-fill) }
+#graph .node.fase.done .num { fill: var(--hs-on-pink) }
+
+#graph .lbl { font: 600 var(--g-fs) var(--hs-sans); fill: var(--hs-ink); paint-order: stroke; stroke: var(--hs-surface); stroke-width: calc(var(--g-fs) * .34); stroke-linejoin: round; pointer-events: none; display: none }
+#graph .node.fase .lbl, #graph.zoomed .node.modulo .lbl, #graph.zoomed2 .lbl, #graph .node.hot .lbl, #graph .node.peek .lbl, #graph .node.held .lbl { display: block }
+#graph .node.fase .lbl { font-weight: 650 }
+#graph .node.termo .lbl, #graph .node.ferramenta .lbl { font-weight: 500 }
+
+#graph .node, #graph .edge, #graph .orbit, #graph .trail { transition: opacity 160ms ease }
+#graph.focus .node:not(.hot) { opacity: .16 }
+#graph.focus .edge:not(.hot) { opacity: .08 }
+#graph.focus .orbit:not(.hot), #graph.focus .trail { opacity: .35 }
+#graph.far .node.termo, #graph.far .node.ferramenta { opacity: 0; pointer-events: none }
+#graph.far .edge:not(.spoke) { opacity: .1 }
+#graph.far .hud-cap { display: none }
+#graph.far.focus .node.hot { opacity: 1; pointer-events: auto }
+#graph.far.focus .edge.hot { opacity: 1 }
+#graph .node:active .body { transform: scale(.94) }
+@media (hover: hover) and (pointer: fine) {
+  #graph .node:hover .body, #graph .node.held .body { transform: scale(1.16) }
+  #graph .node:active .body { transform: scale(1.06) }
+}
+@media (prefers-reduced-motion: reduce) {
+  #graph .node .body { transition: none }
+  #graph .node:hover .body, #graph .node:active .body, #graph .node.held .body { transform: none }
+}
+.p-gzoom { position: absolute; right: 10px; top: 10px; display: grid; gap: 6px }
+.p-ghint { position: absolute; left: 12px; bottom: 8px; right: 74px; margin: 0; font-size: 12.5px; color: var(--hs-muted); pointer-events: none }
+.p-gk { position: absolute; right: 12px; bottom: 9px; font: 500 12px/1 var(--hs-mono); color: var(--hs-muted); font-variant-numeric: tabular-nums; pointer-events: none }
+.p-gkey { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--hs-muted) }
+.p-gkey span { display: inline-flex; align-items: center; gap: 7px }
+.p-ghint { text-shadow: 0 0 6px var(--hs-surface), 0 0 2px var(--hs-surface) }
+/* a dica diz o que dá para fazer com o ponteiro que existe: puxar um ponto é só com mouse ou caneta */
+.p-ghint__touch { display: none }
+@media (hover: none), (pointer: coarse) { .p-ghint__fine { display: none } .p-ghint__touch { display: inline } }
+@media (max-width: 639px) { #graph { height: clamp(380px, 120vw, 560px) } }
+.p-gcard { display: grid; gap: 10px; align-content: start }
+@media (min-width: 1024px) { .p-gcard { position: sticky; top: calc(var(--hs-bar-h) + 76px); max-height: calc(100dvh - var(--hs-bar-h) - 96px); overflow-y: auto } }
+.p-gcard__k { display: inline-flex; align-items: center; gap: 8px; font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted) }
+.p-gcard .hs-h3 { overflow-wrap: anywhere }
+.p-gcard__h { font: 500 var(--hs-fs-xs)/1.4 var(--hs-mono); color: var(--hs-muted); margin-top: 8px }
+.p-gcard li button > span { min-width: 0 }
+.p-scen-note { font-size: 13px; font-weight: 400 }
+.p-nowrap { white-space: nowrap }
+.p-panels .hs-table tr.is-next > td { box-shadow: none }
+/* palavra inteira na célula: a coluna cresce em vez de partir "Processador" ao meio */
+.p-panels .hs-table :is(th, td) { overflow-wrap: break-word }
+.p-cont { color: var(--hs-muted) }   /* o fio ciano fica só na primeira célula */
+.p-weeks tr.is-next > * { background: color-mix(in srgb, var(--hs-cyan-mark) 7%, transparent) }
+.p-gcard ul { list-style: none; margin: 0; padding: 0 }
+.p-gcard li button {
+  width: 100%; display: flex; gap: 10px; align-items: center; text-align: left; min-height: 40px; padding: 6px 4px;
+  border-bottom: 1px solid var(--hs-line); font-size: 14.5px; border-radius: 4px;
+  transition: color var(--hs-t-hover) ease, background-color var(--hs-t-hover) ease, transform var(--hs-t-press) var(--hs-ease-out);
+}
+.p-gcard li button:active { transform: scale(.985) }
+@media (hover: hover) and (pointer: fine) { .p-gcard li button:hover { background: var(--hs-surface-2) } }
+.p-gstats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hs-line); border: 1px solid var(--hs-line); border-radius: var(--hs-r-md); overflow: hidden }
+.p-gstats div { background: var(--hs-surface); padding: 10px 12px; min-width: 0 }
+.p-gstats b { display: block; font: 700 20px/1.15 var(--hs-mono); letter-spacing: -.03em; font-variant-numeric: tabular-nums }
+.p-gstats span { font-size: 13px; color: var(--hs-muted) }
+
+
+/* -------------------------------------------------------------------------
+   Referências
+   ------------------------------------------------------------------------- */
+.p-reflayout { display: grid; gap: var(--hs-s5) 40px; grid-template-columns: minmax(0, 1fr); align-items: start }
+@media (min-width: 1024px) { .p-reflayout { grid-template-columns: 360px minmax(0, 1fr) } .p-refform { position: sticky; top: calc(var(--hs-bar-h) + 76px) } }
+.p-refform { display: grid; gap: 14px }
+.p-formmsg { min-height: 1.2em; font-size: 14px; color: var(--hs-pink-ink) }
+.p-formmsg:empty { display: none }
+.p-reffilter { flex: 0 1 260px }
+.p-refs { list-style: none; margin: 0 0 16px; padding: 0 }
+.p-ref { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 16px 0; border-top: 1px solid var(--hs-line) }
+.p-ref__t { font-weight: 650; font-size: 17px; min-width: 0 }
+.p-ref__t a { color: var(--hs-ink); text-decoration-color: color-mix(in srgb, var(--hs-pink) 70%, transparent); text-underline-offset: 3px }
+@media (hover: hover) and (pointer: fine) { .p-ref__t a { transition: color var(--hs-t-hover) ease } .p-ref__t a:hover { color: var(--hs-pink-ink) } }
+.p-ref__m { grid-column: 1; font-size: 13px; color: var(--hs-muted) }
+.p-ref__n { grid-column: 1; font-size: 15px; margin-top: 2px }
+.p-ref .hs-chips { grid-column: 1; margin-top: 4px }
+.p-ref__a { grid-column: 2; grid-row: 1 / span 4; display: flex; gap: 6px; align-items: flex-start }
+@media (max-width: 539px) { .p-ref { grid-template-columns: minmax(0, 1fr) } .p-ref__a { grid-column: 1; grid-row: auto; margin-top: 6px } }
+.p-refio { margin-top: 8px }
+.p-file { position: relative; overflow: hidden; cursor: pointer }
+.p-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; font-size: 0 }
+.p-file:focus-within { outline: 2px solid var(--hs-focus); outline-offset: 3px }
+
+
+/* -------------------------------------------------------------------------
+   Obsidian
+   ------------------------------------------------------------------------- */
+.p-lockhead { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--hs-line); font-size: 14px; color: var(--hs-muted) }
+.p-lockhead svg { width: 16px; height: 16px; color: var(--hs-pink-ink) }
+.p-vault code { white-space: nowrap }
+
+
+/* -------------------------------------------------------------------------
+   Rodapé
+   ------------------------------------------------------------------------- */
+.p-foot { border-top: 1px solid var(--hs-line); padding-block: 24px calc(24px + env(safe-area-inset-bottom, 0px)); color: var(--hs-muted); font-size: 14px }
+.p-foot__in { display: flex; justify-content: space-between; align-items: center; gap: 10px 24px; flex-wrap: wrap }
+.p-foot__in p { flex: 1 1 320px; max-width: 72ch }
+.p-foot__brand { display: inline-flex; align-items: baseline; gap: 10px; color: var(--hs-ink); font: 700 14px/1 var(--hs-mono) }
+.p-foot__top { color: var(--hs-muted) }
+
+
+/* -------------------------------------------------------------------------
+   Plano oficial e aulas: números do topo, ritmo, fato e estimativa, conquistas
+   ------------------------------------------------------------------------- */
+/* o curso em números, abaixo da frase do topo */
+.p-spec { margin: clamp(18px, 2.2vw, 26px) 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hs-line); border: 1px solid var(--hs-line); border-radius: var(--hs-r-md); overflow: hidden; max-width: 640px }
+@media (min-width: 640px) { .p-spec { grid-template-columns: repeat(4, minmax(0, 1fr)) } }
+.p-spec > div { background: var(--hs-bg); padding: 10px 14px 11px; min-width: 0; display: flex; flex-direction: column-reverse; gap: 3px }
+.p-spec > div[hidden] { display: none }
+.p-spec dt { font-size: 13px; color: var(--hs-muted); line-height: 1.3 }
+.p-spec dd { margin: 0; font: 700 clamp(17px, 1.7vw, 21px)/1.15 var(--hs-mono); letter-spacing: -.035em; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+
+/* ritmo: o plano oficial como régua ao lado da data prevista (referência, não substitui a conta) */
+.p-pace { margin-top: 14px; display: grid; grid-template-columns: auto minmax(60px, 1fr) auto; gap: 6px 10px; align-items: center; max-width: 380px }
+.p-pace[hidden] { display: none }
+.p-pace__k { font: 500 11.5px/1.2 var(--hs-mono); color: var(--hs-muted) }
+.p-pace__b { height: 6px; border-radius: 3px; background: var(--hs-surface-3); box-shadow: inset 0 0 0 1px var(--hs-line); overflow: hidden }
+.p-pace__b i { display: block; height: 100%; background: var(--p-norm, color-mix(in srgb, var(--hs-muted) 46%, transparent)); transform-origin: 0 50%; border-radius: inherit }
+.p-pace__b.is-own i { background: color-mix(in srgb, var(--hs-ink) 78%, transparent) }
+.p-pace__v { font: 600 12px/1.2 var(--hs-mono); font-variant-numeric: tabular-nums; color: var(--hs-ink); text-align: right; white-space: nowrap }
+
+/* fato e estimativa: um rótulo pequeno diz de onde vem o número */
+.p-kind { font: 500 10.5px/1 var(--hs-mono); padding: 3px 6px; border-radius: var(--hs-r-sm); border: 1px solid var(--hs-line-strong); color: var(--hs-muted); white-space: nowrap; letter-spacing: .02em }
+.p-kind.is-fact { color: var(--hs-cyan-ink); border-color: color-mix(in srgb, var(--hs-cyan-mark) 50%, transparent) }
+.p-st__gauges { display: grid; gap: 16px }
+.p-st__g { display: grid; gap: 8px }
+.p-st__gk { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 14px; font-weight: 600 }
+.p-st__g .p-st__foot { margin-top: 0 }
+.p-ph__wk { display: block; color: var(--hs-cyan-ink); font-size: 11.5px }
+
+/* Método: horas e vídeo */
+.p-est__in { display: grid; gap: 14px 40px; grid-template-columns: minmax(0, 1fr); align-items: center }
+@media (min-width: 900px) { .p-est__in { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr) } }
+.p-est__in > .p-p { margin-top: 0 }
+.p-est__nums { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--hs-line); border: 1px solid var(--hs-line); border-radius: var(--hs-r-md); overflow: hidden }
+.p-est__nums > div { background: var(--hs-surface); padding: 12px 14px; min-width: 0 }
+.p-est__nums > div[hidden] { display: none }
+.p-est__nums dt { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--hs-muted) }
+.p-est__nums dd { margin: 6px 0 0; font: 700 clamp(18px, 1.9vw, 24px)/1.1 var(--hs-mono); letter-spacing: -.035em; font-variant-numeric: tabular-nums }
+
+/* Cronograma: unidade escondida no largo, visível no bloco de celular */
+.p-wk__u { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.p-weeks td.p-wk__v { font-family: var(--hs-mono); white-space: nowrap; color: var(--hs-muted) }
+@media (max-width: 639px) {
+  .p-wk__u { position: static; width: auto; height: auto; clip-path: none }
+  .p-weeks td.p-wk__v { font-size: 12px; grid-column: 2 / -1; grid-row: 2; text-align: left }
+}
+
+/* Grafo: fatos no cartão */
+.p-gcard__wk { font: 500 12.5px/1.4 var(--hs-mono); color: var(--hs-cyan-ink) }
+.p-gfacts { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 1px; background: var(--hs-line); border: 1px solid var(--hs-line); border-radius: var(--hs-r-md); overflow: hidden }
+.p-gfacts > div { background: var(--hs-surface); padding: 8px 10px; min-width: 0 }
+.p-gfacts dt { font-size: 12.5px; color: var(--hs-muted) }
+.p-gfacts dd { margin: 2px 0 0; font: 700 15px/1.25 var(--hs-mono); font-variant-numeric: tabular-nums }
+.p-gfacts dd small { font: 500 11px var(--hs-sans); color: var(--hs-muted) }
+.p-gcard__labs { display: grid; gap: 4px; font-size: 14px }
+.p-gcard__labs li { padding-left: 14px; position: relative }
+.p-gcard__labs li::before { content: ""; position: absolute; left: 0; top: .62em; width: 6px; height: 6px; border-radius: 1px; background: var(--hs-cyan-mark) }
+.p-cqs--card .p-cq { padding: 4px 0 }
+
+/* Conquistas: faixa de selos */
+.p-conq__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px }
+.p-conq__sum { font-size: 14px; color: var(--hs-muted) }
+.p-conq__sum b { font: 700 15px/1 var(--hs-mono); color: var(--hs-ink); font-variant-numeric: tabular-nums }
+.p-cstrip { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)) }
+@media (min-width: 1180px) { .p-cstrip { grid-template-columns: repeat(7, minmax(0, 1fr)) } }
+.p-cs {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto; justify-items: start; gap: 4px; min-width: 0;
+  padding: 14px 14px 12px; border-radius: var(--hs-r-md); border: 1px solid var(--hs-line); background: var(--hs-surface-2);
+}
+.p-cs .p-seal { width: 52px; height: 52px; margin-bottom: 6px }
+.p-cs__k { font: 500 11px/1.35 var(--hs-mono); color: var(--hs-muted) }
+.p-cs__t { font-weight: 650; font-size: 15px; line-height: 1.25; min-width: 0 }
+.p-cs__s { font: 500 11.5px/1.45 var(--hs-mono); color: var(--hs-muted); margin-top: 4px }
+.p-cs__s b { color: var(--hs-ink) }
+.p-cs__ok { color: var(--hs-pink-ink); font-weight: 700 }
+.p-cs__ph { display: block; color: var(--hs-muted) }
+.p-cs__sk { position: absolute; top: 12px; right: 12px; font: 600 10px/1 var(--hs-mono); letter-spacing: .05em; color: var(--hs-cyan-ink); padding: 3px 5px; border: 1px solid color-mix(in srgb, var(--hs-cyan-mark) 45%, transparent); border-radius: var(--hs-r-sm) }
+.p-cs.is-won { border-color: color-mix(in srgb, var(--hs-pink) 45%, var(--hs-line)); background: color-mix(in srgb, var(--hs-pink) 6%, var(--hs-surface-2)) }
+@media (max-width: 419px) {
+  .p-cstrip { gap: 8px }
+  .p-cs { grid-template-columns: 44px minmax(0, 1fr); grid-template-rows: auto; column-gap: 12px; align-items: center; padding: 10px 12px }
+  .p-cs .p-seal { grid-row: 1 / span 3; width: 44px; height: 44px; margin: 0 }
+  .p-cs__sk { top: 10px; right: 10px }
+  .p-cstrip { grid-template-columns: minmax(0, 1fr) }
+  .p-cs__sk + .p-cs__k { padding-right: 48px }
+  .p-cs__ph { display: inline; margin-left: 6px }
+}
+
+/* o selo: retículo pontilhado, anel que enche (módulos do curso concluídos), semana no centro */
+.p-seal { display: block; overflow: visible }
+.p-seal__ret { fill: none; stroke: var(--hs-line-strong); stroke-width: 1; stroke-dasharray: 1.2 3.2 }
+.p-seal__tk { stroke: var(--hs-line-strong); stroke-width: 1.5; stroke-linecap: round }
+.p-seal__trk { fill: none; stroke: var(--hs-surface-3); stroke-width: 3.5 }
+.p-seal__g { fill: none; stroke: var(--hs-pink); stroke-width: 3.5 }
+.p-seal__core { fill: var(--hs-surface); stroke: var(--hs-line-strong); stroke-width: 1 }
+.p-seal__n { font: 700 11px var(--hs-mono); fill: var(--hs-muted); letter-spacing: -.03em }
+.is-won > .p-seal .p-seal__core { fill: var(--hs-pink-fill); stroke: var(--hs-pink-fill) }
+.is-won > .p-seal .p-seal__n { fill: var(--hs-on-pink) }
+.is-won > .p-seal .p-seal__ret { stroke: var(--hs-pink); stroke-dasharray: none; opacity: .55 }
+.is-won > .p-seal .p-seal__tk { stroke: var(--hs-pink) }
+
+/* conquista nova: o selo acende uma vez (raro; não é ação repetida) */
+@keyframes p-lit { 0% { opacity: .35; transform: scale(.9) } 60% { opacity: 1 } 100% { opacity: 1; transform: scale(1) } }
+@keyframes p-lit-glow { 0% { opacity: 0 } 30% { opacity: .9 } 100% { opacity: 0 } }
+.is-lit > .p-seal { animation: p-lit 520ms var(--hs-ease-out) both; transform-origin: 50% 50% }
+.p-cs.is-lit::after, .p-cq.is-lit::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; box-shadow: 0 0 0 1px var(--hs-pink), 0 0 24px color-mix(in srgb, var(--hs-pink) 35%, transparent); pointer-events: none; animation: p-lit-glow 1200ms ease-out both }
+.p-cq { position: relative; border-radius: var(--hs-r-md) }
+
+
+/* -------------------------------------------------------------------------
+   Movimento reduzido: o que é próprio do painel.
+   A troca de aba (WAAPI em app.js) já vira só opacidade com HubSec.reduced().
+   ------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  /* gráfico das semanas: tudo já no estado final */
+  .hs-intro .p-plot.is-first :is(.p-wk > i, .p-rail, .p-months, .p-guides, .p-cum, .p-marks, .p-lane) { animation: none }
+  .p-wk > i, .p-rs { transition: none }
+  .p-tabs__copy { transition: none }
+  .p-seg button:active, .p-tabs__list a:active, .p-gbtn:active, .p-gcard li button:active { transform: none }
+  .p-copy__ic svg { transition-property: opacity; filter: none !important; transform: none !important }
+  .p-tape button:active, .p-mod__open:active, .p-le__l input:active { transform: none }
+  .p-le__l input::after { transition: opacity 120ms ease }
+  .p-le__l input:checked::after { transform: translateY(-1px) rotate(-45deg) }
+  .is-lit > .p-seal { animation-name: hs-fade; animation-duration: 400ms }
+}
